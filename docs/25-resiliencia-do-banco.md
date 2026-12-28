@@ -1,6 +1,6 @@
-# 17. Resiliência do banco de dados
+# 25. Resiliência do banco de dados
 
-> **Vem do capítulo 16:** o banco é o ponto único de falha mais perigoso, porque guarda o que não pode ser recriado. **Do capítulo 12:** o log, que refaz o que foi confirmado.
+> **Vem do capítulo 24:** o banco é o ponto único de falha mais perigoso, porque guarda o que não pode ser recriado. **Do capítulo 12:** o log, que refaz o que foi confirmado.
 > **Ao final você saberá:** definir quanto se pode perder, montar réplicas, trocar de principal sem desastre, agir quando o principal cai antes de replicar e juntar os dados quando o banco original e o substituto seguiram caminhos diferentes.
 
 ## Por que o banco é diferente
@@ -74,7 +74,7 @@ Ao receber um pedido, o principal deve confirmar antes ou depois de a réplica t
 | Principal queima agora | **Perde** o que não foi enviado | Não perde |
 | Réplica fora do ar | Nem percebe | **Escritas param** |
 
-A última linha surpreende: com réplica síncrona única, *duas* máquinas precisam funcionar para gravar, e a disponibilidade de escrita **piora** (peças em série, capítulo 14). O arranjo usual é ter duas ou mais réplicas e exigir a confirmação de *pelo menos uma*.
+A última linha surpreende: com réplica síncrona única, *duas* máquinas precisam funcionar para gravar, e a disponibilidade de escrita **piora** (peças em série, capítulo 22). O arranjo usual é ter duas ou mais réplicas e exigir a confirmação de *pelo menos uma*.
 
 ```python
 class Banco:
@@ -131,7 +131,7 @@ Remédios, do mais simples ao mais elaborado:
 - depois de uma escrita, direcionar *aquele cliente* ao principal por alguns segundos;
 - lembrar a posição do log da última escrita do cliente e só ler de réplicas que já chegaram lá.
 
-A garantia obtida se chama **"leia o que você escreveu"**. É a porta de entrada do capítulo 19.
+A garantia obtida se chama **"leia o que você escreveu"**. É a porta de entrada do capítulo 27.
 
 ## Camada 3: *failover*
 
@@ -346,7 +346,7 @@ Você precisa dos dois. Eles resolvem problemas diferentes.
 
 ## Onde colocar as cópias
 
-Uma réplica no mesmo rack cai junto com o principal. A independência das falhas (capítulo 14) vem da distância: outra **zona** (prédio próximo, 1 a 2 ms, permite replicação síncrona) ou outra **região** (centenas de quilômetros, dezenas de ms, quase sempre assíncrona). Um arranjo comum:
+Uma réplica no mesmo rack cai junto com o principal. A independência das falhas (capítulo 22) vem da distância: outra **zona** (prédio próximo, 1 a 2 ms, permite replicação síncrona) ou outra **região** (centenas de quilômetros, dezenas de ms, quase sempre assíncrona). Um arranjo comum:
 
 ```text
  Zona 1: principal ──síncrona──> Zona 2: réplica (assume em caso de falha)
@@ -358,7 +358,7 @@ Uma réplica no mesmo rack cai junto com o principal. A independência das falha
 Muitas quedas não vêm do hardware, e sim da aplicação:
 
 - **Esgotamento de conexões.** Cada conexão custa memória, e o banco tem um máximo. Trinta servidores com 20 conexões cada são 600. Use um **pool**, um conjunto limitado e reaproveitado, e faça a conta do total.
-- **Consulta descontrolada.** Um relatório lê a tabela inteira e trava o resto. Defina um tempo limite por consulta e mande relatórios para uma réplica só deles (o capítulo 21 leva a ideia adiante).
+- **Consulta descontrolada.** Um relatório lê a tabela inteira e trava o resto. Defina um tempo limite por consulta e mande relatórios para uma réplica só deles (o capítulo 29 leva a ideia adiante).
 - **Banco frio.** A réplica recém-promovida pode não ter na memória as páginas quentes (capítulo 10) e ficar lenta nos primeiros minutos. Atender leituras no dia a dia a mantém aquecida.
 - **Migração que trava a tabela.** Teste com volume real antes.
 
@@ -407,4 +407,4 @@ As réplicas multiplicam a capacidade de *leitura*. Mas toda *escrita* ainda pas
 **Fontes:** *System Design Interview*, cap. 1 (replicação e promoção). Colisão de dados: *Fundamentals*, cap. 15. RPO/RTO, PITR, replicação síncrona, *split-brain*, *fencing*, *failback* e a junção de históricos são complemento, pois as obras de base tratam desses temas só de passagem. Cópias completas e incrementais: *Database Systems: The Complete Book*, cap. 17. Conexões: *The Hard Parts*, cap. 6.
 
 ---
-[← 16. Cache e CDN](16-cache-e-cdn.md) · [Sumário](SUMARIO.md) · Próximo: [18. Particionamento →](18-particionamento.md)
+[← 24. Cache e CDN](24-cache-e-cdn.md) · [Sumário](SUMARIO.md) · Próximo: [26. Particionamento →](26-particionamento.md)

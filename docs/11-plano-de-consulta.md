@@ -176,7 +176,7 @@ Correções, nesta ordem: atualizar as estatísticas (`ANALYZE`), criar ou ajust
 
 **O que acontece.** Para não planejar a cada execução, o sistema reaproveita o plano de uma consulta com parâmetro (`feira_id = ?`). Se o plano foi feito pensando em uma feira pequena, o índice é ótimo para ela e péssimo para a do Centro, que tem metade da tabela.
 
-**A teoria.** É o problema da distribuição desigual somado ao reaproveitamento. Não existe *um* plano bom para os dois casos. A "celebridade" voltará no capítulo 18.
+**A teoria.** É o problema da distribuição desigual somado ao reaproveitamento. Não existe *um* plano bom para os dois casos. A "celebridade" voltará no capítulo 26.
 
 **A solução.** Pedir plano novo para essa consulta (a maioria dos bancos permite), ou, melhor, torná-la boa para todos: a tela mostra só os 20 últimos pedidos, e um índice em `(feira_id, criado_em)` atende com `LIMIT 20` lendo poucas páginas *em qualquer feira*.
 
@@ -190,7 +190,7 @@ Correções, nesta ordem: atualizar as estatísticas (`ANALYZE`), criar ou ajust
 
 **A teoria.** O *buffer pool* é compartilhado. Uma leitura sequencial enorme é o pior visitante para a regra "sai o menos usado recentemente", porque todas as páginas dela são recentes e nenhuma será usada de novo. Vários bancos se protegem reservando um anel pequeno para leituras grandes, o que atenua sem eliminar a disputa.
 
-**A solução.** Para hoje: limite de tempo por consulta e relatórios em uma réplica (capítulo 17). A definitiva é um lugar próprio, com os dados organizados para esse tipo de pergunta. É o tema do capítulo 21.
+**A solução.** Para hoje: limite de tempo por consulta e relatórios em uma réplica (capítulo 25). A definitiva é um lugar próprio, com os dados organizados para esse tipo de pergunta. É o tema do capítulo 29.
 
 ## Resumo
 

@@ -87,7 +87,7 @@ A auditoria não achou R$ 100. Todas as operações usaram travas, e mesmo assim
 
 A correção é o **bloqueio em duas fases** (*two-phase locking*, 2PL): **depois de soltar a primeira trava, não se pega mais nenhuma**. Há uma fase de só adquirir e outra de só soltar. Com essa regra em todas as transações, o ciclo se torna impossível: elas equivalem à fila formada pela ordem em que cada uma começou a soltar.
 
-Na prática os bancos usam a versão **estrita**: as travas de gravação só são soltas no `COMMIT` ou `ROLLBACK`. O motivo vem a seguir. (Não confunda com a *confirmação* em duas fases do capítulo 26. São ideias sem relação, com nomes parecidos.)
+Na prática os bancos usam a versão **estrita**: as travas de gravação só são soltas no `COMMIT` ou `ROLLBACK`. O motivo vem a seguir. (Não confunda com a *confirmação* em duas fases do capítulo 34. São ideias sem relação, com nomes parecidos.)
 
 ### Por que segurar até o fim: o efeito dominó
 
@@ -251,7 +251,7 @@ def vender(assento, cliente):
 
 **A teoria.** O `ROLLBACK` só desfaz o que está *no banco* (capítulo 8). Cada tentativa refez a reserva e **repetiu** o efeito externo.
 
-**A solução.** Dentro do laço, só banco. Efeito externo, depois do `COMMIT`. (E se o programa cair entre os dois? A caixa de saída, no capítulo 25, fecha essa brecha.) Repita a transação **inteira**, inclusive as leituras: decidir com valores lidos na tentativa anterior é refazer o erro. E limite as tentativas, com espera sorteada, para os cancelados não voltarem todos juntos.
+**A solução.** Dentro do laço, só banco. Efeito externo, depois do `COMMIT`. (E se o programa cair entre os dois? A caixa de saída, no capítulo 33, fecha essa brecha.) Repita a transação **inteira**, inclusive as leituras: decidir com valores lidos na tentativa anterior é refazer o erro. E limite as tentativas, com espera sorteada, para os cancelados não voltarem todos juntos.
 
 ## Resumo
 

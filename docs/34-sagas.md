@@ -1,6 +1,6 @@
-# 26. Sagas: transações sem transação
+# 34. Sagas: transações sem transação
 
-> **Vem do capítulo 25:** cada serviço tem seu banco e nenhum `ROLLBACK` alcança todos. **Dos capítulos 22 e 23:** idempotência, repetição e mensagens.
+> **Vem do capítulo 33:** cada serviço tem seu banco e nenhum `ROLLBACK` alcança todos. **Dos capítulos 30 e 31:** idempotência, repetição e mensagens.
 > **Ao final você saberá:** coordenar uma operação entre serviços, desfazer pela compensação e escolher entre orquestração e coreografia.
 
 ## A compra, agora espalhada
@@ -48,7 +48,7 @@ E se alguém cai? Ao voltar, o participante consulta o próprio log:
 
 A última linha é o defeito do protocolo. Quem disse "pronto" entregou o direito de decidir. Se o coordenador sumiu, e ninguém mais sabe o resultado, esse banco fica **em dúvida**: não pode confirmar nem desfazer, e *continua segurando as travas*. O estoque de queijo fica parado até o coordenador voltar.
 
-Por isso o 2PC serve bem *dentro* de um produto de banco distribuído, que replica o próprio coordenador por consenso (capítulo 19) para que ele não suma. Entre serviços pela rede, quase sempre se evita. E a operadora do cartão não participará do seu protocolo.
+Por isso o 2PC serve bem *dentro* de um produto de banco distribuído, que replica o próprio coordenador por consenso (capítulo 27) para que ele não suma. Entre serviços pela rede, quase sempre se evita. E a operadora do cartão não participará do seu protocolo.
 
 ## A ideia da saga
 
@@ -147,13 +147,13 @@ Sem isolamento, outros veem o estado intermediário. Dê **nome** a ele, em vez 
 PENDENTE ─┴─> AUTORIZADO ──┴─> CONFIRMADO ──> ENTREGUE
 ```
 
-É uma **máquina de estados**: uma lista de situações e das passagens permitidas. Com ela a tela mostra "processando pagamento" com honestidade, e o código recusa o absurdo, como entregar um pedido cancelado. Também fica fácil encontrar os esquecidos: "pedidos PENDENTES há mais de 1 hora".
+É a **máquina de estados** do capítulo 18: uma lista de situações e das passagens permitidas. Com ela a tela mostra "processando pagamento" com honestidade, e o código recusa o absurdo, como entregar um pedido cancelado. Também fica fácil encontrar os esquecidos: "pedidos PENDENTES há mais de 1 hora".
 
 *The Hard Parts* sugere ir além e perguntar se é preciso compensar. Se o agendamento da coleta falhou, talvez baste marcar "aguardando agendamento" e tentar depois, com a venda *preservada*. Administrar o estado costuma ser melhor para o cliente que desfazer tudo.
 
 ## Situação-problema: a saga completa do assento A12
 
-> **A cena.** Ingressos e Pagamentos são serviços separados. Beto reservou, pagou, e a aprovação chegou depois que a reserva venceu e a Carla ficou com o A12. Os capítulos 8 e 22 mostraram peças da resposta; aqui elas se juntam.
+> **A cena.** Ingressos e Pagamentos são serviços separados. Beto reservou, pagou, e a aprovação chegou depois que a reserva venceu e a Carla ficou com o A12. Os capítulos 8 e 30 mostraram peças da resposta; aqui elas se juntam.
 
 ```text
 1. Ingressos:  reservar A12 com prazo     falhou? fim, nada a desfazer
@@ -184,7 +184,7 @@ Curiosamente, é o oposto do log do capítulo 12, que guarda valores para poder 
 
 > **A cena.** O orquestrador pede a autorização e não recebe resposta. Por precaução, manda cancelar. O cancelamento chega *primeiro*: "não há o que cancelar, ok". Depois chega a autorização atrasada, que é aceita. O dinheiro do Beto fica bloqueado para sempre.
 
-**A teoria.** Compensar algo que *não se sabe se aconteceu* exige que o destino entenda a ordem trocada. É o "cancelado antes de criado" do capítulo 23, agora com dinheiro.
+**A teoria.** Compensar algo que *não se sabe se aconteceu* exige que o destino entenda a ordem trocada. É o "cancelado antes de criado" do capítulo 31, agora com dinheiro.
 
 **A solução.** Ao receber o cancelamento de uma operação desconhecida, o serviço grava uma **lápide**: "a operação X está cancelada". Quando a X chegar, é recusada. Isso exige que o identificador da operação seja criado pelo orquestrador *antes* da primeira tentativa.
 
@@ -192,7 +192,7 @@ Curiosamente, é o oposto do log do capítulo 12, que guarda valores para poder 
 
 > **A cena.** O orquestrador 1 congela. O 2 assume suas sagas paradas. O 1 descongela e continua de onde estava. Dois maestros, uma orquestra.
 
-É a trava vencida do capítulo 15. A defesa é dupla: cada avanço é um `UPDATE sagas SET passo = 3 WHERE id = ? AND passo = 2`, em que o segundo a tentar altera 0 linhas e para; e cada passo leva a mesma chave de idempotência, de modo que executá-lo duas vezes não dobre o efeito.
+É a trava vencida do capítulo 23. A defesa é dupla: cada avanço é um `UPDATE sagas SET passo = 3 WHERE id = ? AND passo = 2`, em que o segundo a tentar altera 0 linhas e para; e cada passo leva a mesma chave de idempotência, de modo que executá-lo duas vezes não dobre o efeito.
 
 ## Situação-problema: já usaram o que eu ia desfazer
 
@@ -242,7 +242,7 @@ A lição: **a exigência de atomicidade é o que mais encarece**. Antes de proj
 
 ## A melhor saga é a que não existe
 
-Se dois serviços vivem numa saga entre si, com compensações complexas, volte ao capítulo 24: "precisam gravar tudo ou nada" é razão para **juntar**. Foi por isso que Pedidos e Estoque ficaram no mesmo serviço, e a reserva do queijo continua sendo um `UPDATE` com `WHERE`.
+Se dois serviços vivem numa saga entre si, com compensações complexas, volte ao capítulo 32: "precisam gravar tudo ou nada" é razão para **juntar**. Foi por isso que Pedidos e Estoque ficaram no mesmo serviço, e a reserva do queijo continua sendo um `UPDATE` com `WHERE`.
 
 ## Resumo
 
@@ -275,4 +275,4 @@ Terminamos a parte técnica. A Feirinha saiu de um servidor para um sistema dist
 **Fontes:** *The Hard Parts*, caps. 9, 11 e 12. *Database Systems: The Complete Book*, cap. 19 (2PC com seu log e recuperação; sagas e a propriedade da compensação). Ponto sem retorno, autorização/captura e lápides são complemento.
 
 ---
-[← 25. Dados distribuídos](25-dados-distribuidos.md) · [Sumário](SUMARIO.md) · Próximo: [27. Decidindo →](27-decidindo.md)
+[← 33. Dados distribuídos](33-dados-distribuidos.md) · [Sumário](SUMARIO.md) · Próximo: [35. Decidindo →](35-decidindo.md)

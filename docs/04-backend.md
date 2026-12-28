@@ -140,7 +140,7 @@ Três coisas a notar:
 
 O servidor pode ser reiniciado a qualquer momento: atualização, falha, falta de luz. Tudo o que está só na memória do programa some.
 
-Se a cesta do Beto vive numa variável do servidor, ela desaparece no reinício. Por isso, um princípio que vai render frutos no capítulo 15:
+Se a cesta do Beto vive numa variável do servidor, ela desaparece no reinício. Por isso, um princípio que vai render frutos no capítulo 23:
 
 > O backend processa; quem lembra é o banco.
 
@@ -168,9 +168,9 @@ O programa reiniciado não lembra que havia algo pela metade. Um `try/except` n�
 **A solução** depende de onde estão os efeitos:
 
 - todos no mesmo banco: uma *transação* torna o conjunto indivisível (capítulo 8);
-- em sistemas diferentes: é preciso anotar a intenção antes e saber retomar (capítulos 22, 25 e 26).
+- em sistemas diferentes: é preciso anotar a intenção antes e saber retomar (capítulos 30, 33 e 34).
 
-**E uma trava no código?** Uma trava em memória (`Lock`, `synchronized`) impede que duas execuções *do mesmo processo* se atropelem. Não protege contra a queda, e deixa de proteger contra o atropelo assim que houver um segundo servidor. Veremos esse caso no capítulo 15.
+**E uma trava no código?** Uma trava em memória (`Lock`, `synchronized`) impede que duas execuções *do mesmo processo* se atropelem. Não protege contra a queda, e deixa de proteger contra o atropelo assim que houver um segundo servidor. Veremos esse caso no capítulo 23.
 
 ## Resumo
 

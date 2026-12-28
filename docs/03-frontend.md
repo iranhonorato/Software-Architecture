@@ -159,7 +159,7 @@ E há um agravante: o aplicativo de celular instalado há seis meses continua po
 <summary>Respostas comentadas</summary>
 
 1. Não. Esconder o botão não impede ninguém de enviar `DELETE /produtos/7` à mão. O backend precisa verificar a permissão.
-2. Melhora, e vale fazer, mas não resolve: a página pode ser recarregada ou a rede pode reenviar. A garantia precisa estar no backend (capítulo 22).
+2. Melhora, e vale fazer, mas não resolve: a página pode ser recarregada ou a rede pode reenviar. A garantia precisa estar no backend (capítulo 30).
 
 </details>
 

@@ -1,6 +1,6 @@
-# 19. Consistência: quando as cópias discordam
+# 27. Consistência: quando as cópias discordam
 
-> **Vem dos capítulos 16, 17 e 18:** cache desatualizado, réplica atrasada, dois principais.
+> **Vem dos capítulos 24, 25 e 26:** cache desatualizado, réplica atrasada, dois principais.
 > **Ao final você saberá:** o que o teorema CAP realmente diz, os níveis de consistência, como funcionam os quóruns e como resolver conflitos.
 
 ## Uma pergunta só
@@ -233,4 +233,4 @@ Falamos em "alguns bancos distribuídos" que dispensam o principal ou deixam aju
 **Fontes:** *System Design Interview*, cap. 6; *The Hard Parts*, caps. 6 e 9. Consistência causal e monotônica, PACELC, CRDTs, consenso, cotas e as ressalvas sobre quórum são complemento.
 
 ---
-[← 18. Particionamento](18-particionamento.md) · [Sumário](SUMARIO.md) · Próximo: [20. Tipos de banco →](20-tipos-de-banco.md)
+[← 26. Particionamento](26-particionamento.md) · [Sumário](SUMARIO.md) · Próximo: [28. Tipos de banco →](28-tipos-de-banco.md)

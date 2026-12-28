@@ -105,7 +105,7 @@ Agora `pedidos` pode reorganizar suas tabelas à vontade. E a regra "desconto n�
             catalogo
 ```
 
-Fronteiras que dependem de boa vontade não duram. No capítulo 27 vamos escrever um teste que *reprova* o código que as viola.
+Fronteiras que dependem de boa vontade não duram. No capítulo 35 vamos escrever um teste que *reprova* o código que as viola.
 
 ## Situação-problema: o cupom que só vale para os 100 primeiros
 
@@ -127,9 +127,9 @@ def consumir(transacao, codigo: str) -> bool:
     return r.rowcount == 1
 ```
 
-Quem chama passa a **transação já aberta**. Assim, se a criação do pedido falhar, o uso do cupom é desfeito junto. Essa é uma vantagem concreta do monólito, e no capítulo 26 veremos quanto custa ficar sem ela.
+Quem chama passa a **transação já aberta**. Assim, se a criação do pedido falhar, o uso do cupom é desfeito junto. Essa é uma vantagem concreta do monólito, e no capítulo 34 veremos quanto custa ficar sem ela.
 
-**O que custa.** Durante uma campanha, todos os pedidos passam a disputar a *mesma linha* do cupom, e cada um a segura até o `COMMIT`. Consuma o cupom por último na transação, para segurar a trava pelo menor tempo. O próximo capítulo mostra como calcular esse limite.
+**O que custa.** Durante uma campanha, todos os pedidos passam a disputar a *mesma linha* do cupom, e cada um a segura até o `COMMIT`. Consuma o cupom por último na transação, para segurar a trava pelo menor tempo. O capítulo 22 mostra como calcular esse limite.
 
 ## Por que se dar ao trabalho?
 
@@ -169,9 +169,9 @@ Custo:    implantação, falha e escala continuam em bloco; as fronteiras
 
 ## O problema que fica
 
-A Feirinha está organizada e apareceu no jornal. A Ana pergunta: "vai aguentar sábado?" Responder "acho que sim" não é engenharia. Antes de aumentar qualquer coisa, precisamos medir.
+Os módulos têm fronteiras. Dentro deles, porém, a bagunça continua possível: em `pagamentos`, a mesma escada de `if forma == "pix"` se repete em quatro funções, e a Ana acabou de pedir uma forma nova. As fronteiras dizem *onde* cada regra mora. Como escrever o que está lá dentro para que mudar seja fácil?
 
 **Fontes:** *Fundamentals*, caps. 3, 8, 9, 10 e 18; *The Hard Parts*, caps. 2 a 5.
 
 ---
-[← 12. Log e recuperação](12-log-e-recuperacao.md) · [Sumário](SUMARIO.md) · Próximo: [14. Medindo o sistema →](14-medindo-o-sistema.md)
+[← 12. Log e recuperação](12-log-e-recuperacao.md) · [Sumário](SUMARIO.md) · Próximo: [14. Princípios de design →](14-principios-de-design.md)

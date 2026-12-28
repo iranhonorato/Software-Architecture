@@ -72,7 +72,7 @@ O formato entre colchetes é **JSON**, o mais usado para trocar dados na web. E 
 | `PUT` | Substitua por isto | `PUT /produtos/7` | Não, o resultado final é o mesmo |
 | `DELETE` | Apague | `DELETE /cesta/itens/3` | Não, continua apagado |
 
-Guarde a última coluna. Uma operação que pode ser repetida sem alterar o resultado final é chamada de **idempotente**. Isso parece detalhe agora e será decisivo no capítulo 22, quando a rede começar a falhar.
+Guarde a última coluna. Uma operação que pode ser repetida sem alterar o resultado final é chamada de **idempotente**. Isso parece detalhe agora e será decisivo no capítulo 30, quando a rede começar a falhar.
 
 ### Os códigos de resposta
 
@@ -162,7 +162,7 @@ No servidor, as conexões entram em uma **fila de espera** do sistema operaciona
 <details>
 <summary>Respostas comentadas</summary>
 
-1. **Não dá para saber.** A requisição pode ter se perdido na ida (não foi feito) ou a resposta na volta (foi feito). Essa incerteza é a raiz de muitos problemas de sistemas distribuídos e volta no capítulo 22.
+1. **Não dá para saber.** A requisição pode ter se perdido na ida (não foi feito) ou a resposta na volta (foi feito). Essa incerteza é a raiz de muitos problemas de sistemas distribuídos e volta no capítulo 30.
 2. Quem consome a resposta automaticamente lê o código, vê sucesso e segue em frente. O correto é `404`.
 
 </details>

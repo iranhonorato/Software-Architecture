@@ -10,7 +10,7 @@
 | Dado errado | Preço digitado com um zero a mais | Restrições (capítulo 5) |
 | Transação interrompida | *Deadlock*, `CHECK` violado | `ROLLBACK`, com a ajuda do log |
 | **Queda do sistema** | Falta de energia; a memória some, o disco fica | **O log**, neste capítulo |
-| **Perda do disco** | Disco queima; datacenter inunda | Cópia mais log, aqui e no capítulo 17 |
+| **Perda do disco** | Disco queima; datacenter inunda | Cópia mais log, aqui e no capítulo 25 |
 
 ## O problema, em câmera lenta
 
@@ -233,7 +233,7 @@ Reconstruído: b'mel---'
 
 **O que acontece.** O log antigo só pode ser descartado quando ninguém mais precisa dele. Três clientes costumam segurá-lo: uma transação aberta há dias (em bancos que a usam para desfazer), o arquivamento de cópias que falha em silêncio e uma **réplica desligada** que ainda consta como "vai voltar e pedir o que perdeu".
 
-**A teoria.** O log atende a muitos papéis: recuperação, cópia de segurança, réplicas (capítulo 17) e captura de mudanças (capítulo 25). O descarte segue o **mais atrasado** de todos.
+**A teoria.** O log atende a muitos papéis: recuperação, cópia de segurança, réplicas (capítulo 25) e captura de mudanças (capítulo 33). O descarte segue o **mais atrasado** de todos.
 
 **A solução.** Descobrir quem está atrasado e removê-lo *pelo comando do banco*. **Nunca apague os arquivos de log à mão**: sem eles o banco pode não subir mais. Para prevenir: alarme de espaço, alarme de atraso por consumidor e um limite máximo de retenção.
 

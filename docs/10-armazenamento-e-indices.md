@@ -26,7 +26,7 @@ Páginas lidas ficam guardadas em uma região chamada ***buffer pool***. Se a pr
 Duas consequências práticas:
 
 - **O banco fica rápido quando os dados *ativos* cabem na memória.** Não é preciso caber tudo: pedidos de 2019 podem ficar no disco.
-- **A primeira consulta depois de reiniciar é lenta.** A memória está vazia. É o "banco frio", e reaparecerá quando uma réplica assumir (capítulo 17).
+- **A primeira consulta depois de reiniciar é lenta.** A memória está vazia. É o "banco frio", e reaparecerá quando uma réplica assumir (capítulo 25).
 
 E uma alteração? O banco muda a página *na memória*, marca-a como suja e a grava depois. O que impede de perdê-la numa queda é o assunto do capítulo 12.
 
@@ -78,7 +78,7 @@ De 90 mil para 27 milhões de linhas, *um* nível a mais. E a raiz quase sempre 
 
 Inserir uma linha exige inserir uma entrada em **cada** índice, em páginas diferentes. Se a folha está cheia, ela se **divide** em duas, e a página acima ganha uma entrada. Uma tabela com oito índices transforma uma gravação em nove.
 
-A ordem das chaves também pesa. Com `id` crescente, as inserções caem sempre na última folha, já na memória. Com identificadores sorteados (UUID v4), cada uma cai em uma folha ao acaso; quando o índice não cabe na memória, cada inserção vira uma leitura de disco. É mais um motivo para os identificadores que começam pelo tempo (capítulo 18).
+A ordem das chaves também pesa. Com `id` crescente, as inserções caem sempre na última folha, já na memória. Com identificadores sorteados (UUID v4), cada uma cai em uma folha ao acaso; quando o índice não cabe na memória, cada inserção vira uma leitura de disco. É mais um motivo para os identificadores que começam pelo tempo (capítulo 26).
 
 ## Índices de várias colunas
 
@@ -145,14 +145,14 @@ Por isso, se a consulta pede uma fração grande da tabela, ler tudo em sequênc
 | **Árvore B** | Igualdade, intervalo, ordem, prefixo | Procurar no meio de um texto |
 | **Hash** | Só igualdade | Intervalo e ordem |
 | **Invertido** | Palavra → documentos que a contêm. É a base da busca textual | Igualdade simples (exagero) |
-| **Bitmap** | Colunas com poucos valores, combinadas com `AND`/`OR`, em dados analíticos (capítulo 21) | Muitas gravações simultâneas |
+| **Bitmap** | Colunas com poucos valores, combinadas com `AND`/`OR`, em dados analíticos (capítulo 29) | Muitas gravações simultâneas |
 | **Espacial** (árvore R) | "Feiras num raio de 5 km" | Dados sem geometria |
 
 Na dúvida, árvore B. É o padrão de quase todo banco relacional.
 
 ### E se quase tudo for gravação?
 
-A árvore B altera páginas espalhadas. Existe um desenho oposto, a **árvore LSM**: as gravações vão para a memória, são despejadas em arquivos ordenados que nunca mudam, e uma tarefa de fundo os funde de tempos em tempos. Gravar fica muito barato. Ler pode exigir olhar vários arquivos, e a fusão consome disco em segundo plano. É o motor típico dos bancos de família de colunas (capítulo 20).
+A árvore B altera páginas espalhadas. Existe um desenho oposto, a **árvore LSM**: as gravações vão para a memória, são despejadas em arquivos ordenados que nunca mudam, e uma tarefa de fundo os funde de tempos em tempos. Gravar fica muito barato. Ler pode exigir olhar vários arquivos, e a fusão consome disco em segundo plano. É o motor típico dos bancos de família de colunas (capítulo 28).
 
 ## Situação-problema: o índice que existe e não é usado
 
@@ -221,7 +221,7 @@ Dentro de função:   SCAN clientes
 
 **A solução.** Encerrar a transação esquecida e deixar a limpeza (`VACUUM`, no PostgreSQL) trabalhar. Para prevenir: limite de tempo para transações ociosas e um alarme para "transação aberta há mais de 10 minutos".
 
-**O que custa.** Relatórios longos deixam de caber no banco principal. Eles têm lugar melhor (capítulo 21).
+**O que custa.** Relatórios longos deixam de caber no banco principal. Eles têm lugar melhor (capítulo 29).
 
 ## Resumo
 

@@ -1,11 +1,11 @@
-# 27. Decidindo: juntando tudo
+# 35. Decidindo: juntando tudo
 
 > **Vem de todos os anteriores**, e fecha a ideia do capítulo 1: tudo é trade-off, e o porquê importa mais que o como.
 > **Ao final você saberá:** conduzir uma análise de trade-offs, enfrentar uma situação-problema inédita, registrar decisões, protegê-las com testes automáticos e rever a jornada inteira.
 
 ## Um método em cinco passos
 
-**1. Qual é o problema, em números?** "Está lento" não serve. "O p95 da busca é 3 s; queremos 500 ms" serve (capítulo 14).
+**1. Qual é o problema, em números?** "Está lento" não serve. "O p95 da busca é 3 s; queremos 500 ms" serve (capítulo 22).
 
 **2. Quais características importam aqui?** Duas ou três, em ordem.
 
@@ -48,13 +48,13 @@ As mesmas poucas ideias aparecem com roupas diferentes:
 
 | Ideia | Onde apareceu |
 |---|---|
-| Condição junto da gravação | Estoque e assento (6), cupom (7), versão de evento (18), passo da saga (19) |
-| Restrição única como rede | E-mail (5), assento (6), chave de idempotência (15) |
-| Posse com prazo | Reserva (6), trava distribuída (9), sala de espera (16) |
-| O destino recusa o atrasado | Ficha de cerca (9), principal antigo (11), antigo shard (12), lápide (19) |
-| Um único dono por vez | Invariante (7), *failback* (11), assento por região (13), migração (17) |
-| Fotografia mais log | PITR e réplica (11), mudança de shard (12), extração de serviço (17) |
-| Juntar movimentos, não valores | Estoque divergente (11), conflitos (13) |
+| Condição junto da gravação | Estoque e assento (8), cupom (13), versão de evento (33), passo da saga (34) |
+| Restrição única como rede | E-mail (5), assento (8), chave de idempotência (30) |
+| Posse com prazo | Reserva (8), trava distribuída (23), sala de espera (31) |
+| O destino recusa o atrasado | Ficha de cerca (23), principal antigo (25), antigo shard (26), lápide (34) |
+| Um único dono por vez | Invariante (13), *failback* (25), assento por região (27), migração (32) |
+| Fotografia mais log | PITR e réplica (25), mudança de shard (26), extração de serviço (32) |
+| Juntar movimentos, não valores | Estoque divergente (25), conflitos (27) |
 
 ### Testando o roteiro: a promoção relâmpago
 
@@ -147,14 +147,14 @@ REPROVADO cupons/dados.py: entrou em 'feirinha.pedidos.dados' sem passar pela po
 
 Rodando a cada alteração, a fronteira deixa de depender de boa vontade. (O exemplo é simplificado: só examina `from ... import`. Existem ferramentas prontas para várias linguagens.) Outras funções de aptidão da Feirinha:
 
-- o p95 da vitrine fica abaixo de 500 ms no teste de carga (cap. 14);
-- o backup é restaurado todo mês em menos de 15 minutos (cap. 17);
-- toda chamada externa tem prazo configurado (cap. 22);
-- desligar uma réplica em ambiente de teste não interrompe as vendas (cap. 17);
+- o p95 da vitrine fica abaixo de 500 ms no teste de carga (cap. 22);
+- o backup é restaurado todo mês em menos de 15 minutos (cap. 25);
+- toda chamada externa tem prazo configurado (cap. 30);
+- desligar uma réplica em ambiente de teste não interrompe as vendas (cap. 25);
 - 500 compradores simultâneos do mesmo assento resultam em exatamente uma venda (cap. 8);
 - as consultas da vitrine usam índice, conferido pelo plano com volume realista (cap. 11);
 - nenhuma transação passa de 10 minutos aberta (cap. 10);
-- a volta ao banco original é ensaiada duas vezes por ano (cap. 17).
+- a volta ao banco original é ensaiada duas vezes por ano (cap. 25).
 
 ## A jornada
 
@@ -167,20 +167,21 @@ Rodando a cada alteração, a fronteira deixa de depender de boa vontade. (O exe
 | 10–11 | Consultas lentas | Índices, planos conferidos | Escrita mais cara |
 | 12 | Falta de energia | Log, *checkpoint*, cópia mais log | Espera pelo disco |
 | 13 | Código virando lama | Monólito modular | Disciplina |
-| 15 | Um servidor não basta | Balanceador, sem estado | Mais máquinas |
-| 16 | Banco repete respostas | Cache e CDN | Dado desatualizado |
-| 17 | Banco pode sumir, ou voltar diferente | Réplicas, backup, *failback* | Atraso, custo |
-| 18 | Escritas não cabem | Partição | Sem junções globais |
-| 19 | Cópias discordam | Consistência por operação | Pensar caso a caso |
-| 21 | Relatórios derrubam a loja | Armazém separado, colunar | Dados com atraso |
-| 22 | Rede falha | Prazo, repetição, idempotência, disjuntor | Mais código |
-| 23 | Cliente espera à toa | Mensagens | Incerteza, rastreio |
-| 24 | Equipes se atropelam | Serviços | Rede no meio |
-| 25–26 | Sem transação comum | Caixa de saída, sagas | Estados intermediários |
+| 14–21 | Cada regra nova quebra outra | Princípios de design e padrões, com critério | Mais indireção |
+| 23 | Um servidor não basta | Balanceador, sem estado | Mais máquinas |
+| 24 | Banco repete respostas | Cache e CDN | Dado desatualizado |
+| 25 | Banco pode sumir, ou voltar diferente | Réplicas, backup, *failback* | Atraso, custo |
+| 26 | Escritas não cabem | Partição | Sem junções globais |
+| 27 | Cópias discordam | Consistência por operação | Pensar caso a caso |
+| 29 | Relatórios derrubam a loja | Armazém separado, colunar | Dados com atraso |
+| 30 | Rede falha | Prazo, repetição, idempotência, disjuntor | Mais código |
+| 31 | Cliente espera à toa | Mensagens | Incerteza, rastreio |
+| 32 | Equipes se atropelam | Serviços | Rede no meio |
+| 33–34 | Sem transação comum | Caixa de saída, sagas | Estados intermediários |
 
 Repare no padrão: **cada resposta criou a dor seguinte**. Não porque estivesse errada, e sim porque todo ganho tem custo.
 
-Daí o conselho mais importante deste livro: **avance só até onde a sua dor exige**. A maioria dos sistemas vive muito bem parando no capítulo 17, com um monólito modular, um banco relacional, cache, réplica e backup testado. Os capítulos seguintes são ferramentas para quando os números, e não a moda, pedirem.
+Daí o conselho mais importante deste livro: **avance só até onde a sua dor exige**. A maioria dos sistemas vive muito bem parando no capítulo 25, com um monólito modular, um banco relacional, cache, réplica e backup testado. Os capítulos seguintes são ferramentas para quando os números, e não a moda, pedirem.
 
 ## Exercício final
 
@@ -219,7 +220,12 @@ Os livros que servem de base a este texto vão muito mais fundo:
 - ***Database Systems: The Complete Book***, de Garcia-Molina, Ullman e Widom: o interior dos bancos, com demonstrações e algoritmos. Denso; leia depois dos capítulos 9 a 12 daqui.
 - ***Banco de Dados***, de Vanderson Silva (e-Tec), e ***SQL: Curso Prático***, de Celso Oliveira: em português, com muitos exercícios. São o melhor complemento para os capítulos 5 a 8.
 
+Para os capítulos 14 a 21, que seguem outras referências:
+
+- ***Design Patterns***, de Gamma, Helm, Johnson e Vlissides: o catálogo original dos 23. Melhor para consultar que para ler de ponta a ponta.
+- ***Refactoring*** e ***Patterns of Enterprise Application Architecture***, de Martin Fowler: como mudar código em uso, e os padrões entre regra e banco.
+
 **Fontes:** *Fundamentals*, caps. 6, 15, 18 e 19; *The Hard Parts*, caps. 1 e 15; *System Design Interview*, cap. 3.
 
 ---
-[← 26. Sagas](26-sagas.md) · [Sumário](SUMARIO.md) · [Glossário](glossario.md)
+[← 34. Sagas](34-sagas.md) · [Sumário](SUMARIO.md) · [Glossário](glossario.md)

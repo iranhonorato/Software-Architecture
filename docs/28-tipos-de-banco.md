@@ -1,11 +1,11 @@
-# 20. Escolhendo o tipo de banco
+# 28. Escolhendo o tipo de banco
 
-> **Vem dos capítulos 5, 18 e 19:** modelo relacional, partição e consistência ajustável.
+> **Vem dos capítulos 5, 26 e 27:** modelo relacional, partição e consistência ajustável.
 > **Ao final você saberá:** o que cada família de banco faz bem, o que ela cobra em troca e quando *não* trocar.
 
 ## Por que existem outros
 
-O relacional é flexível: você modela os dados e depois faz qualquer pergunta. O preço aparece em escala, porque junções e transações são difíceis de espalhar por várias máquinas (capítulo 18).
+O relacional é flexível: você modela os dados e depois faz qualquer pergunta. O preço aparece em escala, porque junções e transações são difíceis de espalhar por várias máquinas (capítulo 26).
 
 Os bancos chamados **NoSQL** fazem a aposta contrária. Em geral abrem mão de parte da flexibilidade, das junções ou das garantias, para se espalhar com facilidade ou tratar muito bem um formato específico.
 
@@ -96,7 +96,7 @@ SET assento:A12 beto NX EX 600
      NX = só grava se não existir      EX 600 = some sozinho em 10 minutos
 ```
 
-**O que acontece.** O comando é indivisível, e só um consegue. É rapidíssimo, e a multidão é barrada longe do relacional. Funciona, até o nó principal do Redis cair *antes de replicar*. A réplica promovida não conhece a reserva do Beto e aceita a da Carla. É a situação do capítulo 17, em outro banco.
+**O que acontece.** O comando é indivisível, e só um consegue. É rapidíssimo, e a multidão é barrada longe do relacional. Funciona, até o nó principal do Redis cair *antes de replicar*. A réplica promovida não conhece a reserva do Beto e aceita a da Carla. É a situação do capítulo 25, em outro banco.
 
 **A teoria.** Pergunte a qualquer banco duas coisas: **qual é a unidade que ele altera de forma indivisível** e **o que sobrevive a uma queda**.
 
@@ -110,7 +110,7 @@ SET assento:A12 beto NX EX 600
 
 **A solução.** Combinar papéis: o Redis é a **peneira** e o relacional é o **juiz**. A peneira recusa 499 pessoas em microssegundos. Quem passa é registrado no relacional, com o `UPDATE` condicional e o `UNIQUE`. Se a peneira falhar e deixar passar duas, o juiz recusa a segunda. Um erro da peneira custa uma tentativa frustrada; nunca, dois donos.
 
-Antes, porém, meça. Depois do capítulo 14 sabemos que uma reserva curta permite centenas de tentativas por segundo *na mesma linha* e muito mais em linhas distintas. Talvez a peneira nem seja necessária.
+Antes, porém, meça. Depois do capítulo 22 sabemos que uma reserva curta permite centenas de tentativas por segundo *na mesma linha* e muito mais em linhas distintas. Talvez a peneira nem seja necessária.
 
 ## Um roteiro de decisão
 
@@ -124,7 +124,7 @@ Cabe em um relacional bem indexado, com cache e réplicas?
     ├── "Como estas coisas se ligam?"          ──> grafo
     ├── "Como isto variou no tempo?"           ──> séries temporais
     ├── "Ache textos parecidos com isto"       ──> busca textual
-    ├── "Resuma milhões de linhas"            ──> colunar analítico (cap. 21)
+    ├── "Resuma milhões de linhas"            ──> colunar analítico (cap. 29)
     └── "Transações, mas não cabe em um nó"    ──> NewSQL
 ```
 
@@ -149,7 +149,7 @@ banco.salvar(produto)
 busca.indexar(produto)   # e se o programa cair entre as duas linhas?
 ```
 
-É o mesmo problema do cache no capítulo 16 e da cobrança no capítulo 8: duas gravações em sistemas diferentes, sem transação comum. A solução boa vem no capítulo 25.
+É o mesmo problema do cache no capítulo 24 e da cobrança no capítulo 8: duas gravações em sistemas diferentes, sem transação comum. A solução boa vem no capítulo 33.
 
 ## Resumo
 
@@ -181,4 +181,4 @@ Todos esses bancos servem à operação: vender, entregar, buscar. Mas a Ana tem
 **Fontes:** *The Hard Parts*, cap. 6 (famílias e agregados); *System Design Interview*, caps. 1 e 6. Busca textual, estruturas internas por família e o roteiro são complemento.
 
 ---
-[← 19. Consistência](19-consistencia.md) · [Sumário](SUMARIO.md) · Próximo: [21. Dados analíticos →](21-dados-analiticos.md)
+[← 27. Consistência](27-consistencia.md) · [Sumário](SUMARIO.md) · Próximo: [29. Dados analíticos →](29-dados-analiticos.md)
