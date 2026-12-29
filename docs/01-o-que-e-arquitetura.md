@@ -104,7 +104,7 @@ Porquê:   há uma pessoa na equipe; estoque e pagamento precisam bater sempre.
 Custo:    se o banco cair, tudo cai.
 ```
 
-Vamos usar esse formato em vários capítulos. No capítulo 41 ele vira um documento de verdade.
+Vamos usar esse formato em vários capítulos. No capítulo 3 ele vira um documento de verdade.
 
 ## Resumo
 
@@ -130,9 +130,9 @@ Vamos usar esse formato em vários capítulos. No capítulo 41 ele vira um docum
 
 ## O problema que fica
 
-Sabemos o que a Ana quer e o que priorizar. Mas o que acontece, fisicamente, quando um cliente digita o endereço da Feirinha e aperta Enter? Sem isso não dá para falar das partes do sistema.
+A Ana resumiu o pedido em uma frase e escolheu três prioridades quase por instinto. Foi sorte? Antes de desenhar qualquer coisa, precisamos saber descobrir o problema: o que perguntar, a quem e como saber que deu certo.
 
 **Fontes:** *Fundamentals of Software Architecture*, caps. 1, 2, 4 e 5; *The Hard Parts*, cap. 1.
 
 ---
-[Sumário](SUMARIO.md) · Próximo: [2. A viagem de uma requisição →](02-a-viagem-de-uma-requisicao.md)
+[Sumário](SUMARIO.md) · Próximo: [2. Requisitos e atributos de qualidade →](02-requisitos-e-atributos-de-qualidade.md)

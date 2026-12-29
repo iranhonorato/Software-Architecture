@@ -8,17 +8,21 @@ Para quem é: pessoas que programam um pouco e querem entender como sistemas int
 
 ## Por onde começar
 
-- **[Sumário e guia de leitura](docs/SUMARIO.md):** a ordem dos 41 capítulos, rotas por objetivo e o índice de situações-problema.
+- **[Sumário e guia de leitura](docs/SUMARIO.md):** a ordem dos 51 capítulos, rotas por objetivo e o índice de situações-problema.
 - **[Capítulo 1](docs/01-o-que-e-arquitetura.md):** se preferir ir direto.
 - **[Glossário](docs/glossario.md):** para consulta.
 
 | Parte | Capítulos | Assunto |
 |---|---|---|
-| I – As peças | 1 a 5 | Requisição, frontend, backend, banco |
-| II – O banco de dados por dentro | 6 a 12 | Modelagem, SQL, transações, índices, planos, recuperação |
-| III – O código por dentro | 13 a 23 | Monólito, módulos, princípios de design, design patterns, estilos de uma unidade só |
-| IV – Crescer sem cair | 24 a 32 | Medição, escala, cache, réplicas, partições, consistência, análise, o monólito no limite |
-| V – Dividir para continuar | 33 a 41 | Falhas de rede, eventos, serviços, sagas, estilos distribuídos, como escolher |
+| I – Antes de construir | 1 a 3 | Requisitos, atributos de qualidade, trade-offs, ADRs |
+| II – As peças | 4 a 7 | Requisição, frontend, backend, banco |
+| III – O banco de dados por dentro | 8 a 14 | Modelagem, SQL, transações, índices, planos, recuperação |
+| IV – O código por dentro | 15 a 27 | Monólito, domínio, módulos, princípios de design, design patterns, estilos de uma unidade só, documentação |
+| V – Crescer sem cair | 28 a 37 | Medição, custos, escala, cache, réplicas, partições, consistência, análise, o monólito no limite |
+| VI – Preparar a distribuição | 38 a 42 | Operação, segurança e privacidade, APIs, testes e contratos, falhas de rede |
+| VII – Dividir para continuar | 43 a 51 | Eventos, serviços, migração, sagas, estilos distribuídos, como escolher |
+
+Crescer, aqui, não é sinônimo de adotar microsserviços: a Parte V inteira acontece sem dividir o programa.
 
 ## Sobre as fontes
 
@@ -36,6 +40,6 @@ Bancos de dados:
 - Vanderson Silva, *Banco de Dados* (IFES / e-Tec Brasil, 2011)
 - Celso Henrique Poderoso de Oliveira, *SQL: Curso Prático* (Novatec, 2002)
 
-Os capítulos 15 a 22, sobre design patterns, não vêm dessas seis obras. Seguem os nomes e definições dos catálogos clássicos da área (*Design Patterns*, de Gamma, Helm, Johnson e Vlissides, e *Patterns of Enterprise Application Architecture*, de Martin Fowler), explicados a partir de conhecimento geral.
+Os capítulos 18 a 25, sobre design patterns, não vêm dessas seis obras. Seguem os nomes e definições dos catálogos clássicos da área (*Design Patterns*, de Gamma, Helm, Johnson e Vlissides, e *Patterns of Enterprise Application Architecture*, de Martin Fowler), explicados a partir de conhecimento geral. O mesmo vale para a maior parte dos capítulos 2, 3, 16, 27, 29, 38 a 41 e 45 (requisitos, decisões, domínio, documentação, custos, operação, segurança, APIs, testes e migração).
 
 As três de bancos de dados são anteriores a boa parte dos produtos atuais. Os fundamentos continuam válidos; o que mudou desde então, e temas pouco cobertos pelas seis (frontend, recuperação de desastres, a maior parte das situações-problema), foi complementado com conhecimento geral da área. O final de cada capítulo indica o que veio de onde. A Feirinha e seus números são fictícios.
