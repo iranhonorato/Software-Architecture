@@ -1,6 +1,6 @@
-# 24. Cache e CDN: não responda duas vezes a mesma pergunta
+# 26. Cache e CDN: não responda duas vezes a mesma pergunta
 
-> **Vem do capítulo 23:** vários servidores sem estado, todos pressionando um banco. **Do capítulo 22:** memória é muito mais rápida que disco, distância custa caro e lê-se mil vezes mais do que se compra.
+> **Vem do capítulo 25:** vários servidores sem estado, todos pressionando um banco. **Do capítulo 24:** memória é muito mais rápida que disco, distância custa caro e lê-se mil vezes mais do que se compra.
 > **Ao final você saberá:** usar cache, escolher por quanto tempo confiar nele e evitar as armadilhas clássicas.
 
 ## A ideia
@@ -119,7 +119,7 @@ guarda 4500 no cache  <- a cópia velha chegou DEPOIS da limpeza
 **A solução**, conforme o prejuízo:
 
 - **Prazo curto.** O erro ainda ocorre, mas dura pouco. Basta na maioria dos casos, e é por isso que o TTL nunca é dispensável.
-- **Versão.** Cada valor carrega o número de versão da linha, e o cache só aceita uma versão maior que a que já tem. Para funcionar, a escrita deve deixar no cache a *versão nova* em vez de apenas apagar a chave. É a ficha de cerca do capítulo 23 com outro nome.
+- **Versão.** Cada valor carrega o número de versão da linha, e o cache só aceita uma versão maior que a que já tem. Para funcionar, a escrita deve deixar no cache a *versão nova* em vez de apenas apagar a chave. É a ficha de cerca do capítulo 25 com outro nome.
 - **Não usar cache** onde errar é inaceitável.
 
 ## Situação-problema: 500 pessoas olhando o mesmo assento
@@ -187,9 +187,9 @@ Cache-Control: private, no-store                       (dados pessoais)
 
 ## O problema que fica
 
-O site voa. Temos vários servidores e um cache redundante, mas faça a pergunta do capítulo 23 para o banco: *e se este sumir?* Hoje, a resposta é: a Feirinha acaba. Não só cai; perde todos os pedidos.
+O site voa. Temos vários servidores e um cache redundante, mas faça a pergunta do capítulo 25 para o banco: *e se este sumir?* Hoje, a resposta é: a Feirinha acaba. Não só cai; perde todos os pedidos.
 
 **Fontes:** *System Design Interview*, cap. 1. Debandada e chaves de cache são complemento.
 
 ---
-[← 23. Escalando a aplicação](23-escalando-a-aplicacao.md) · [Sumário](SUMARIO.md) · Próximo: [25. Resiliência do banco →](25-resiliencia-do-banco.md)
+[← 25. Escalando a aplicação](25-escalando-a-aplicacao.md) · [Sumário](SUMARIO.md) · Próximo: [27. Resiliência do banco →](27-resiliencia-do-banco.md)

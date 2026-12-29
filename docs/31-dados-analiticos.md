@@ -1,6 +1,6 @@
-# 29. Dados analíticos: perguntas que atravessam tudo
+# 31. Dados analíticos: perguntas que atravessam tudo
 
-> **Vem do capítulo 28:** cada banco é ótimo em um formato de pergunta. **Dos capítulos 7, 10 e 11:** agrupamentos, páginas e o relatório que derrubou a loja.
+> **Vem do capítulo 30:** cada banco é ótimo em um formato de pergunta. **Dos capítulos 7, 10 e 11:** agrupamentos, páginas e o relatório que derrubou a loja.
 > **Ao final você saberá:** por que vender e analisar pedem organizações opostas, como funciona um armazém de dados, o que é um esquema estrela, por que guardar por coluna acelera e como evitar relatórios que mudam o passado.
 
 ## Dois trabalhos opostos
@@ -20,7 +20,7 @@ Colocar os dois no mesmo banco faz um atrapalhar o outro: o relatório expulsa a
 
 ## O primeiro passo: uma réplica
 
-Apontar os relatórios para uma réplica só deles (capítulo 25) resolve a disputa por recursos, e por bastante tempo. Mantém, porém, três limites: as tabelas continuam normalizadas, o histórico é só o que o sistema guardou, e os dados de *outros* sistemas (pagamentos, redes sociais, planilhas) continuam fora.
+Apontar os relatórios para uma réplica só deles (capítulo 27) resolve a disputa por recursos, e por bastante tempo. Mantém, porém, três limites: as tabelas continuam normalizadas, o histórico é só o que o sistema guardou, e os dados de *outros* sistemas (pagamentos, redes sociais, planilhas) continuam fora.
 
 ## O armazém de dados
 
@@ -154,7 +154,7 @@ A coluna mês, sozinha, encolheu mais de 100 vezes: True
 
 **O preço:** gravar *uma* venda toca tantos lugares quantas forem as colunas, e montar um pedido inteiro exige juntá-los. Péssimo para a loja, ótimo para a análise. Há ainda um atalho: guardando o mínimo e o máximo de cada bloco, o banco pula blocos inteiros sem lê-los ("aqui só há maio"). Exemplos: BigQuery, Redshift, Snowflake, ClickHouse, DuckDB e o formato de arquivo Parquet.
 
-Um formato **colunar** não é o mesmo que **família de colunas** (capítulo 28), apesar do nome.
+Um formato **colunar** não é o mesmo que **família de colunas** (capítulo 30), apesar do nome.
 
 ## O lago de dados
 
@@ -318,9 +318,9 @@ Custo:    dados com até um dia de idade; mais um sistema e uma carga a vigiar.
 
 ## O problema que fica
 
-Olhe quantas peças temos: servidores, cache, réplicas, shards, busca, armazém, e fora daqui o serviço de pagamento e o de e-mail. Todas conversam por rede. Desde o exercício 1 do capítulo 2 adiamos uma pergunta: *e quando a resposta não vem?*
+Os dados cresceram, ganharam cópias, partições e um armazém. O programa, porém, continua um só, e a equipe já tem 25 pessoas mexendo nele. A fila para publicar cresce, e um relatório pesado ainda consegue derrubar uma venda. É hora de dividir o sistema, ou dá para ir mais longe com o que temos?
 
 **Fontes:** *Database Systems: The Complete Book*, cap. 20 (integração, armazéns, OLAP, esquema estrela, cubos, A-priori); *The Hard Parts*, cap. 14 (armazém e lago, com seus trade-offs). Armazenamento colunar, dimensões com histórico, carga idempotente, *lakehouse* e definição de indicadores são complemento.
 
 ---
-[← 28. Tipos de banco](28-tipos-de-banco.md) · [Sumário](SUMARIO.md) · Próximo: [30. Falhas de rede →](30-falhas-de-rede.md)
+[← 30. Tipos de banco](30-tipos-de-banco.md) · [Sumário](SUMARIO.md) · Próximo: [32. O monólito no limite →](32-monolito-no-limite.md)

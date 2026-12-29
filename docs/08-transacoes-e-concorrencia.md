@@ -68,13 +68,13 @@ Quatro garantias, com a letra que as nomeia:
 | **I** – Isolamento | Transações simultâneas não se atrapalham | Ninguém vê um pedido pela metade |
 | **D** – Durabilidade | Confirmado é confirmado | Faltou luz após o `COMMIT`? O pedido está lá |
 
-> **Cuidado com a palavra "consistência".** Aqui, no C de ACID, ela significa "as regras declaradas são respeitadas". No capítulo 27 ela terá *outro* sentido: "todas as cópias mostram o mesmo valor". São ideias diferentes com o mesmo nome.
+> **Cuidado com a palavra "consistência".** Aqui, no C de ACID, ela significa "as regras declaradas são respeitadas". No capítulo 29 ela terá *outro* sentido: "todas as cópias mostram o mesmo valor". São ideias diferentes com o mesmo nome.
 
 ### Como a durabilidade funciona
 
 Gravar nos lugares definitivos do disco é lento, porque eles estão espalhados. O banco então anota primeiro a mudança, em sequência, num arquivo chamado **log de transações** (*write-ahead log*, WAL). Só depois disso confirma. Se a energia cair, ao religar ele relê o log e refaz o que faltou.
 
-É como o garçom que anota tudo na comanda antes de ir à cozinha. O capítulo 12 mostra o mecanismo por dentro, e no 25 esse mesmo log será a peça central da resiliência.
+É como o garçom que anota tudo na comanda antes de ir à cozinha. O capítulo 12 mostra o mecanismo por dentro, e no 27 esse mesmo log será a peça central da resiliência.
 
 ## O último queijo
 
@@ -188,7 +188,7 @@ T500       ──── espera ...
 Outros assentos (B7, C3...) seguem em paralelo: a trava é por linha
 ```
 
-Então, **quem ganha?** Quem obteve a trava primeiro. Não é necessariamente quem clicou primeiro (capítulo 2), nem há promessa de que a fila seja estritamente por ordem de chegada. O banco garante *exatamente um vencedor*, não *o vencedor mais justo*. São requisitos diferentes. Se justiça importa, ela precisa ser construída antes do banco, com uma sala de espera (capítulos 31 e 35).
+Então, **quem ganha?** Quem obteve a trava primeiro. Não é necessariamente quem clicou primeiro (capítulo 2), nem há promessa de que a fila seja estritamente por ordem de chegada. O banco garante *exatamente um vencedor*, não *o vencedor mais justo*. São requisitos diferentes. Se justiça importa, ela precisa ser construída antes do banco, com uma sala de espera (capítulos 34 e 41).
 
 O passo que evita a venda dupla é o **reavaliar**. Quando T2 acorda, não usa o que tinha visto: o banco reexamina a condição na versão *atual* da linha. (É assim no nível *read committed* do PostgreSQL. Em níveis mais rígidos, T2 recebe um erro e precisa recomeçar. Nos dois casos, não há segunda venda.)
 
@@ -280,7 +280,7 @@ Quatro escolhas nesse código:
 
 - **A reserva vencida se libera sozinha**, pela condição do passo 1. Um processo de limpeza é conveniência, não garantia.
 - **`now()` é o relógio do banco**, um só, e não o de cada servidor.
-- **O passo 3 confere o dono.** Se o prazo venceu e outra pessoa reservou, altera 0 linhas. Aí a transação deve ser desfeita e o dinheiro, devolvido (capítulo 34).
+- **O passo 3 confere o dono.** Se o prazo venceu e outra pessoa reservou, altera 0 linhas. Aí a transação deve ser desfeita e o dinheiro, devolvido (capítulo 37).
 - **`vendas.assento_id` é `UNIQUE`**, a rede de proteção do capítulo 5.
 
 ### Variações que mudam a resposta
@@ -329,7 +329,7 @@ with banco:                                   # NÃO faça isto
     gravar_pedido()
 ```
 
-Durante 3 segundos ninguém mais compra queijo. E há um problema mais fundo: se a gravação falhar depois da cobrança, o `ROLLBACK` desfaz o banco, mas **não desfaz a cobrança**, que ocorreu em outro sistema. Transação só protege o que está dentro do mesmo banco. Essa limitação volta no capítulo 33 e só se resolve no 19.
+Durante 3 segundos ninguém mais compra queijo. E há um problema mais fundo: se a gravação falhar depois da cobrança, o `ROLLBACK` desfaz o banco, mas **não desfaz a cobrança**, que ocorreu em outro sistema. Transação só protege o que está dentro do mesmo banco. Essa limitação volta no capítulo 36 e só se resolve no 19.
 
 ## Resumo
 

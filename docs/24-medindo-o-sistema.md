@@ -1,6 +1,6 @@
-# 22. Medindo: estimativas, latência e disponibilidade
+# 24. Medindo: estimativas, latência e disponibilidade
 
-> **Vem do capítulo 13:** um monólito modular em um servidor, prestes a receber muito mais gente. **Do capítulo 8:** transações e travas.
+> **Vem do capítulo 14:** um monólito modular em um servidor, prestes a receber muito mais gente. **Do capítulo 8:** transações e travas.
 > **Ao final você saberá:** estimar carga com contas de guardanapo, entender percentis e traduzir "99,9%" em horas.
 
 ## Contas de guardanapo
@@ -29,7 +29,7 @@ Três regras: arredonde sem dó, anote as suposições e escreva as unidades.
 
 O que o guardanapo já revela:
 
-- **Lê-se muito mais do que se grava.** Há 1.000 requisições para cada pedido. Isso orientará os capítulos 24 e 25.
+- **Lê-se muito mais do que se grava.** Há 1.000 requisições para cada pedido. Isso orientará os capítulos 26 e 27.
 - **Os dados de pedidos são minúsculos.** Cabem num celular. Quem propuser um banco distribuído "por causa do volume" está errado *neste caso*.
 - **Projete para o pico**, não para a média. O sistema não cai na média.
 
@@ -85,7 +85,7 @@ São as mesmas máquinas e o mesmo banco. A diferença entre 16 minutos e 2,5 se
 
 1. **Segurar por menos tempo:** reserva curta, nada de rede dentro da transação.
 2. **Dividir o ponto quente:** um contador de "ingressos da pista" pode virar 10 linhas de 100 ingressos, com cada compra sorteando uma. O custo é ter de procurar nas outras quando uma se esgota.
-3. **Não deixar a multidão chegar:** se o A12 já foi reservado, 499 pessoas podem ser recusadas antes do banco (capítulos 24 e 28).
+3. **Não deixar a multidão chegar:** se o A12 já foi reservado, 499 pessoas podem ser recusadas antes do banco (capítulos 26 e 30).
 
 **Como perceber.** O sintoma é latência alta com CPU baixa. Meça o *tempo de espera por trava* e a duração das transações, não só o uso de máquina.
 
@@ -176,7 +176,7 @@ Defina também o alvo: um **SLO** é o objetivo interno ("p95 abaixo de 500 ms")
 <summary>Respostas comentadas</summary>
 
 1. 10 milhões ÷ 100 mil = 100 por segundo; vezes 3, cerca de 300.
-2. 0,999 × 0,99 ≈ 98,9%. Melhora-se *não exigindo* o e-mail na hora: conclui-se a venda e o e-mail sai depois. O capítulo 31 mostra como.
+2. 0,999 × 0,99 ≈ 98,9%. Melhora-se *não exigindo* o e-mail na hora: conclui-se a venda e o e-mail sai depois. O capítulo 34 mostra como.
 
 </details>
 
@@ -187,4 +187,4 @@ O teste de carga mostrou que nosso servidor aguenta 100 requisições por segund
 **Fontes:** *System Design Interview*, cap. 2; *Fundamentals*, caps. 6 e 9 (cauda longa). Os números da Feirinha são fictícios.
 
 ---
-[← 21. Usando padrões com critério](21-usando-padroes.md) · [Sumário](SUMARIO.md) · Próximo: [23. Escalando a aplicação →](23-escalando-a-aplicacao.md)
+[← 23. Estilos de uma unidade só](23-estilos-de-uma-unidade.md) · [Sumário](SUMARIO.md) · Próximo: [25. Escalando a aplicação →](25-escalando-a-aplicacao.md)

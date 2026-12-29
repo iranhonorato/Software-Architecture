@@ -7,7 +7,7 @@
 
 Poderíamos gravar os pedidos em `pedidos.json`. Funciona até surgirem as perguntas: e se dois pedidos gravarem juntos? E se faltar luz no meio da escrita? Como achar os pedidos do Beto sem ler tudo?
 
-Um **banco de dados** é um programa especializado nessas respostas. O tipo mais comum é o **relacional** (PostgreSQL, MySQL, SQLite), que organiza dados em tabelas e se consulta com a linguagem **SQL**. Existem outros tipos (capítulo 28), mas o relacional é o melhor ponto de partida para a maioria dos sistemas.
+Um **banco de dados** é um programa especializado nessas respostas. O tipo mais comum é o **relacional** (PostgreSQL, MySQL, SQLite), que organiza dados em tabelas e se consulta com a linguagem **SQL**. Existem outros tipos (capítulo 30), mas o relacional é o melhor ponto de partida para a maioria dos sistemas.
 
 A rigor, *banco de dados* é o conjunto dos dados, e o programa que cuida deles é o **SGBD** (sistema gerenciador de banco de dados). No dia a dia, chama-se tudo de "banco". Comparado com um arquivo, ele entrega:
 
@@ -83,7 +83,7 @@ JOIN produtos p        ON p.id = i.produto_id
 WHERE pe.id = 1;
 ```
 
-Guarde a facilidade disso: uma pergunta, quatro tabelas, uma resposta. No capítulo 33, quando os dados estiverem em bancos separados, sentiremos falta.
+Guarde a facilidade disso: uma pergunta, quatro tabelas, uma resposta. No capítulo 36, quando os dados estiverem em bancos separados, sentiremos falta.
 
 ## Índices: achar sem ler tudo
 

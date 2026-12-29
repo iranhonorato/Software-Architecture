@@ -1,6 +1,6 @@
-# 15. O que são design patterns, e para que servem
+# 16. O que são design patterns, e para que servem
 
-> **Vem do capítulo 14:** interfaces, polimorfismo, composição e a pergunta "o que muda, e o que fica igual?".
+> **Vem do capítulo 15:** interfaces, polimorfismo, composição e a pergunta "o que muda, e o que fica igual?".
 > **Ao final você saberá:** o que é (e o que não é) um padrão de projeto, de onde vieram, como ler a ficha de um, como se organiza o catálogo clássico e quando *não* usar nenhum.
 
 ## Uma solução com nome
@@ -96,7 +96,7 @@ Saída:
 
 **Consequências.** *Ganho:* o caso vazio deixa de ser especial. *Custo:* ele também deixa de *aparecer*. Se a ausência for um erro, como um pedido sem cliente, um objeto que não reclama esconde o defeito. Use quando "não ter" é normal.
 
-Repare que o padrão é só polimorfismo com um propósito. Quase todos os outros também: **as peças são as do capítulo 14; o que muda é a intenção.**
+Repare que o padrão é só polimorfismo com um propósito. Quase todos os outros também: **as peças são as do capítulo 15; o que muda é a intenção.**
 
 ## O catálogo
 
@@ -110,31 +110,31 @@ Não decore a tabela. Ela é um mapa para voltar depois.
 
 | Família | Padrão | Em uma frase | Cap. |
 |---|---|---|---|
-| Criacional | **Factory Method** | A subclasse decide que objeto criar | 16 |
-| | **Abstract Factory** | Cria famílias de objetos que combinam entre si | 16 |
-| | **Builder** | Monta um objeto complexo por etapas | 16 |
-| | **Prototype** | Cria copiando um exemplar | 16 |
-| | **Singleton** | Uma única instância, com acesso global | 16 |
-| Estrutural | **Adapter** | Converte uma interface em outra | 17 |
-| | **Facade** | Uma entrada simples para um conjunto complicado | 17 |
-| | **Decorator** | Acrescenta comportamento embrulhando o objeto | 17 |
-| | **Proxy** | Um substituto que controla o acesso | 17 |
-| | **Composite** | Trata o item e o grupo do mesmo jeito | 17 |
-| | **Bridge** | Separa duas dimensões que variam sozinhas | 17 |
-| | **Flyweight** | Compartilha o que é igual em muitos objetos | 17 |
-| Comportamental | **Strategy** | Algoritmos trocáveis | 18 |
-| | **Template Method** | Roteiro fixo, com passos variáveis | 18 |
-| | **State** | O comportamento muda com a situação | 18 |
-| | **Chain of Responsibility** | O pedido passa por uma fila de tratadores | 18 |
-| | **Command** | Uma ação guardada como objeto | 18 |
-| | **Observer** | Avisa interessados que algo aconteceu | 19 |
-| | **Mediator** | Centraliza uma conversa de muitos com muitos | 19 |
-| | **Iterator** | Percorre sem revelar como se guarda | 19 |
-| | **Memento** | Guarda uma fotografia do estado para voltar a ela | 19 |
-| | **Visitor** | Acrescenta operações sem mexer nas classes | 19 |
-| | **Interpreter** | Avalia expressões de uma pequena linguagem | 19 |
+| Criacional | **Factory Method** | A subclasse decide que objeto criar | 17 |
+| | **Abstract Factory** | Cria famílias de objetos que combinam entre si | 17 |
+| | **Builder** | Monta um objeto complexo por etapas | 17 |
+| | **Prototype** | Cria copiando um exemplar | 17 |
+| | **Singleton** | Uma única instância, com acesso global | 17 |
+| Estrutural | **Adapter** | Converte uma interface em outra | 18 |
+| | **Facade** | Uma entrada simples para um conjunto complicado | 18 |
+| | **Decorator** | Acrescenta comportamento embrulhando o objeto | 18 |
+| | **Proxy** | Um substituto que controla o acesso | 18 |
+| | **Composite** | Trata o item e o grupo do mesmo jeito | 18 |
+| | **Bridge** | Separa duas dimensões que variam sozinhas | 18 |
+| | **Flyweight** | Compartilha o que é igual em muitos objetos | 18 |
+| Comportamental | **Strategy** | Algoritmos trocáveis | 19 |
+| | **Template Method** | Roteiro fixo, com passos variáveis | 19 |
+| | **State** | O comportamento muda com a situação | 19 |
+| | **Chain of Responsibility** | O pedido passa por uma fila de tratadores | 19 |
+| | **Command** | Uma ação guardada como objeto | 19 |
+| | **Observer** | Avisa interessados que algo aconteceu | 20 |
+| | **Mediator** | Centraliza uma conversa de muitos com muitos | 20 |
+| | **Iterator** | Percorre sem revelar como se guarda | 20 |
+| | **Memento** | Guarda uma fotografia do estado para voltar a ela | 20 |
+| | **Visitor** | Acrescenta operações sem mexer nas classes | 20 |
+| | **Interpreter** | Avalia expressões de uma pequena linguagem | 20 |
 
-O catálogo não acabou em 1994. O capítulo 20 traz padrões de outra origem, sobre a conversa entre regras e banco de dados.
+O catálogo não acabou em 1994. O capítulo 21 traz padrões de outra origem, sobre a conversa entre regras e banco de dados.
 
 **Se for estudar poucos primeiro:** Strategy, Adapter, Facade, Decorator, Observer e Factory. São os que mais aparecem no dia a dia.
 
@@ -182,7 +182,7 @@ Um teste antes de aplicar qualquer um deles: complete a frase
 
 Se a primeira lacuna for "sei lá, vai que", não aplique.
 
-**O que custa.** Refatorar depois dá trabalho. Mas, dentro de um módulo com porta de entrada (capítulo 13), é decisão barata de desfazer: horas, não meses. É por isso que dá para esperar.
+**O que custa.** Refatorar depois dá trabalho. Mas, dentro de um módulo com porta de entrada (capítulo 14), é decisão barata de desfazer: horas, não meses. É por isso que dá para esperar.
 
 ## Resumo
 
@@ -208,9 +208,9 @@ Se a primeira lacuna for "sei lá, vai que", não aplique.
 
 ## O problema que fica
 
-Já sabemos ler um padrão. Comecemos pelo começo da vida de um objeto. O capítulo 14 trocou os `if` por classes, mas alguém ainda precisa olhar para o texto `"pix"` que chegou no JSON e decidir *qual* classe criar. Onde mora esse último `if`?
+Já sabemos ler um padrão. Comecemos pelo começo da vida de um objeto. O capítulo 15 trocou os `if` por classes, mas alguém ainda precisa olhar para o texto `"pix"` que chegou no JSON e decidir *qual* classe criar. Onde mora esse último `if`?
 
 **Fontes:** complemento, com base no catálogo de *Design Patterns: Elements of Reusable Object-Oriented Software* (Gamma, Helm, Johnson e Vlissides, 1994). Objeto Nulo foi descrito por Bobby Woolf. Complexidade essencial e acidental: Fred Brooks, *No Silver Bullet*. Arquitetura e design: *Fundamentals*, cap. 2.
 
 ---
-[← 14. Princípios de design](14-principios-de-design.md) · [Sumário](SUMARIO.md) · Próximo: [16. Padrões criacionais →](16-padroes-criacionais.md)
+[← 15. Princípios de design](15-principios-de-design.md) · [Sumário](SUMARIO.md) · Próximo: [17. Padrões criacionais →](17-padroes-criacionais.md)

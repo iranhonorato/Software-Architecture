@@ -104,7 +104,7 @@ Porquê:   há uma pessoa na equipe; estoque e pagamento precisam bater sempre.
 Custo:    se o banco cair, tudo cai.
 ```
 
-Vamos usar esse formato em vários capítulos. No capítulo 35 ele vira um documento de verdade.
+Vamos usar esse formato em vários capítulos. No capítulo 41 ele vira um documento de verdade.
 
 ## Resumo
 

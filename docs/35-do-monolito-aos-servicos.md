@@ -1,6 +1,6 @@
-# 32. Do monólito aos serviços
+# 35. Do monólito aos serviços
 
-> **Vem do capítulo 13:** módulos por domínio, acoplamento e coesão. **Dos capítulos 30 e 31:** o preço da rede e como conversar por mensagens.
+> **Vem dos capítulos 13 e 14:** acoplamento, coesão e módulos por domínio. **Dos capítulos 33 e 34:** o preço da rede e como conversar por mensagens.
 > **Ao final você saberá:** se vale a pena dividir, onde cortar, de que tamanho e como fazer a mudança sem parar o sistema.
 
 ## O motivo certo
@@ -13,7 +13,7 @@ A Feirinha de 40 pessoas tem dores concretas:
 - a busca precisa de 20 servidores no sábado e o cadastro, de 2, mas tudo escala junto;
 - um vazamento de memória nos relatórios derrubou as vendas.
 
-São as três fraquezas do capítulo 13: implantação, escala e falha *em bloco*. Quando elas custam mais que a rede, dividir faz sentido.
+São as fraquezas do capítulo 13: implantação, escala e falha *em bloco*. Papéis e chaves de lançamento (capítulo 32) aliviaram as três por um bom tempo. Só que todos ainda publicam o mesmo pacote, e cada servidor da busca carrega o sistema inteiro. Quando o que resta custa mais que a rede, dividir faz sentido.
 
 Um critério de *Fundamentals* ajuda: **um único conjunto de características de arquitetura serve ao sistema inteiro?** Se sim, o monólito atende. Se partes diferentes precisam de características diferentes, há argumento para distribuir.
 
@@ -28,6 +28,8 @@ Não é uma escolha entre dois extremos:
 | Microsserviços | Dezenas ou mais | Um por serviço | Muitas equipes, necessidades muito distintas |
 
 A linha do meio é a mais esquecida e resolve boa parte dos casos. Como o banco segue compartilhado, as junções e o ACID dentro de cada serviço continuam funcionando.
+
+Há ainda estilos que organizam o sistema por eventos, por memória compartilhada ou por funções avulsas. Os capítulos 38 a 40 tratam deles, depois que soubermos o que a rede faz com os dados.
 
 E é possível parar em qualquer ponto. Extrair *dois* serviços e deixar o resto no monólito é um destino legítimo, não uma migração inacabada.
 
@@ -68,7 +70,7 @@ O erro comum é olhar só o primeiro grupo. Exemplo: separar *Pedidos* de *Estoq
 - A favor: equipes diferentes, ritmos diferentes.
 - Contra: toda venda grava nos dois, com transação, e um chama o outro sempre.
 
-A Ana decide mantê-los **juntos**. Já *Notificações* não participa de transação alguma e pode atrasar: **separa**. *Pagamentos* lida com cartões: **separa**, pela segurança, aceitando o preço que veremos no capítulo 34.
+A Ana decide mantê-los **juntos**. Já *Notificações* não participa de transação alguma e pode atrasar: **separa**. *Pagamentos* lida com cartões: **separa**, pela segurança, aceitando o preço que veremos no capítulo 37.
 
 ### Sinais de que cortou errado
 
@@ -76,7 +78,7 @@ A Ana decide mantê-los **juntos**. Já *Notificações* não participa de trans
 - Uma tela provoca dez chamadas em cadeia. A 100 ms cada, é 1 segundo só de espera.
 - Se um cai, todos param.
 
-Isso é um **monólito distribuído**: o acoplamento de um com os custos do outro. O remédio é juntar de volta, sem vergonha.
+Isso é um **monólito distribuído**: o acoplamento de um com os custos do outro. (Era o caso do primeiro exercício do capítulo 13.) O remédio é juntar de volta, sem vergonha.
 
 ## O quantum
 
@@ -105,7 +107,7 @@ Monólito          Monólito    Notificações     Monólito Notif. Pagam.
 
 > **A cena.** Pagamentos foi extraído e recebeu 100% do tráfego na segunda. Na quarta, um defeito grave. "Desfaçam o desvio!" Mas os pagamentos de dois dias estão só no banco *novo*, e o monólito não os conhece.
 
-**O que acontece.** Desfazer o desvio volta o *código*, não os *dados*. É a mesma figura do capítulo 25, com o original e o substituto seguindo caminhos diferentes. Uma migração é um *failover* planejado, e merece um *failback* igualmente planejado.
+**O que acontece.** Desfazer o desvio volta o *código*, não os *dados*. É a mesma figura do capítulo 27, com o original e o substituto seguindo caminhos diferentes. Uma migração é um *failover* planejado, e merece um *failback* igualmente planejado.
 
 **A teoria.** Uma mudança é reversível enquanto o lado antigo continuar **recebendo as novidades**. No instante em que ele para de receber, passou o ponto sem retorno, mesmo que ninguém tenha notado.
 
@@ -124,9 +126,9 @@ A cópia inversa da etapa 3 é a que quase todos esquecem, e a que salvaria a qu
 
 ## O que passa a ser necessário
 
-- **Porteiro:** ponto único de entrada (a Facade do capítulo 17, em escala de sistema), que cuida de autenticação, limite de taxa e roteamento.
+- **Porteiro:** ponto único de entrada (a Facade do capítulo 18, em escala de sistema), que cuida de autenticação, limite de taxa e roteamento.
 - **Descoberta de serviços:** com instâncias surgindo e sumindo, alguém precisa saber onde está cada uma.
-- **Observação centralizada:** logs em um só lugar e rastros por requisição (capítulo 22). Sem isso, investigar um erro é arqueologia.
+- **Observação centralizada:** logs em um só lugar e rastros por requisição (capítulo 24). Sem isso, investigar um erro é arqueologia.
 - **Implantação automatizada:** o que era um processo manual tolerável, vezes 15, deixa de ser.
 - **Tratamento uniforme de prazo, repetição e segurança.** Pode ser uma biblioteca comum ou um ***sidecar***: um programa auxiliar ao lado de cada serviço que cuida da comunicação. O conjunto deles forma uma *service mesh*.
 
@@ -171,4 +173,4 @@ Pagamentos virou um serviço, com banco próprio. Logo na primeira semana: "como
 **Fontes:** *The Hard Parts*, caps. 2 a 8; *Fundamentals*, caps. 7, 13, 17 e 18. Monólito distribuído é complemento, e a *strangler fig*, citada de passagem em *Fundamentals*, foi detalhada aqui.
 
 ---
-[← 31. Mensagens e eventos](31-mensagens-e-eventos.md) · [Sumário](SUMARIO.md) · Próximo: [33. Dados distribuídos →](33-dados-distribuidos.md)
+[← 34. Mensagens e eventos](34-mensagens-e-eventos.md) · [Sumário](SUMARIO.md) · Próximo: [36. Dados distribuídos →](36-dados-distribuidos.md)

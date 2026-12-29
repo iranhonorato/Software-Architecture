@@ -1,6 +1,6 @@
-# 14. Princípios de design: preparar o código para mudar
+# 15. Princípios de design: preparar o código para mudar
 
-> **Vem do capítulo 4:** o negócio não conhece HTTP nem SQL, e o repositório pode ser trocado. **Do capítulo 13:** acoplamento, coesão e módulos com porta de entrada.
+> **Vem do capítulo 4:** o negócio não conhece HTTP nem SQL, e o repositório pode ser trocado. **Do capítulo 13:** acoplamento e coesão. **Do capítulo 14:** módulos com porta de entrada.
 > **Ao final você saberá:** usar interfaces e polimorfismo, preferir composição a herança, injetar dependências e ler as cinco letras do SOLID sem decorá-las.
 
 ## A função que só cresce
@@ -21,7 +21,7 @@ def cobrar(forma, centavos, dados):
 
 A Ana pede o **vale-feira**, um cartão-presente. É mais um `elif`. O problema está em volta: `estornar`, `consultar` e `descrever_na_fatura` têm a *mesma* escada de `if`, e é preciso lembrar de todas. Quem esquecer uma só descobrirá quando alguém pedir estorno.
 
-O capítulo 13 cuidou do acoplamento *entre* módulos. Este cuida do que acontece *dentro* deles. A pergunta que guia tudo é: **o que muda, e o que fica igual?**
+O capítulo 14 cuidou do acoplamento *entre* módulos. Este cuida do que acontece *dentro* deles. A pergunta que guia tudo é: **o que muda, e o que fica igual?**
 
 ## Quatro palavras antes de começar
 
@@ -271,4 +271,4 @@ Trocar `if` por objetos, receber em vez de construir, separar o que varia: em ca
 **Fontes:** complemento, a partir de ideias consagradas: composição sobre herança e "programe para uma interface", de *Design Patterns* (Gamma, Helm, Johnson e Vlissides); SOLID, de Robert C. Martin; substituição, de Barbara Liskov. Acoplamento e coesão: *Fundamentals*, cap. 3.
 
 ---
-[← 13. O monólito](13-monolito.md) · [Sumário](SUMARIO.md) · Próximo: [15. O que são design patterns →](15-o-que-sao-design-patterns.md)
+[← 14. O monólito modular](14-monolito-modular.md) · [Sumário](SUMARIO.md) · Próximo: [16. O que são design patterns →](16-o-que-sao-design-patterns.md)

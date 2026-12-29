@@ -1,6 +1,6 @@
-# 19. Padrões comportamentais II: conversar sem se conhecer
+# 20. Padrões comportamentais II: conversar sem se conhecer
 
-> **Vem do capítulo 18:** decisões viraram peças, e sobrou o módulo que precisa avisar todo mundo. **Do capítulo 13:** dependências sem ciclo. **Dos capítulos 8 e 9:** transações, e efeitos externos só depois do `COMMIT`.
+> **Vem do capítulo 19:** decisões viraram peças, e sobrou o módulo que precisa avisar todo mundo. **Do capítulo 14:** dependências sem ciclo. **Dos capítulos 8 e 9:** transações, e efeitos externos só depois do `COMMIT`.
 > **Ao final você saberá:** avisar interessados sem depender deles, percorrer dados grandes aos poucos, guardar e restaurar estado, acrescentar operações e avaliar regras escritas pelo negócio.
 
 ## Observer
@@ -60,7 +60,7 @@ Depois:  pontos, produtor, busca, e-mail ──> evento "pedido_pago" <── pe
 
 Um programa de fidelidade novo se inscreve, e o módulo `pedidos` não muda uma linha.
 
-**Consequências.** O acoplamento cai, e a clareza também: lendo `pagar`, não se vê o que acontece depois. Além disso, nesta forma tudo ainda roda **no mesmo processo e na mesma hora**. O Observer desacopla o *conhecimento*, não o *tempo*. A situação-problema mostra o que isso causa, e o capítulo 31 trata da versão que atravessa a rede.
+**Consequências.** O acoplamento cai, e a clareza também: lendo `pagar`, não se vê o que acontece depois. Além disso, nesta forma tudo ainda roda **no mesmo processo e na mesma hora**. O Observer desacopla o *conhecimento*, não o *tempo*. A situação-problema mostra o que isso causa, e o capítulo 34 trata da versão que atravessa a rede.
 
 ## Mediator
 
@@ -81,7 +81,7 @@ class TelaDeCompra:                      # o mediador
 
 **Consequências.** O fluxo fica legível em um lugar. O custo é que esse lugar cresce e pode virar o objeto que sabe tudo.
 
-**Observer ou Mediator?** No Observer, ninguém coordena: cada interessado reage. No Mediator, alguém conduz. É a escolha entre *espalhar* e *centralizar* o fluxo, e ela voltará em escala muito maior no capítulo 34.
+**Observer ou Mediator?** No Observer, ninguém coordena: cada interessado reage. No Mediator, alguém conduz. É a escolha entre *espalhar* e *centralizar* o fluxo, e ela voltará em escala muito maior no capítulo 37.
 
 ## Iterator
 
@@ -159,7 +159,7 @@ if cliente_nao_gostou:
 **Problema.** Um conjunto de classes é estável, mas as *operações* sobre elas não param de crescer: preço, peso, nota fiscal, exportação.
 **Solução.** Pôr cada operação fora das classes, em um lugar que sabe tratar todos os tipos.
 
-É a resposta ao custo apontado no capítulo 14: com polimorfismo, operação nova mexe em todas as classes. O Visitor inverte: **operação nova é fácil, tipo novo é difícil**. Em Python há uma forma curta:
+É a resposta ao custo apontado no capítulo 15: com polimorfismo, operação nova mexe em todas as classes. O Visitor inverte: **operação nova é fácil, tipo novo é difícil**. Em Python há uma forma curta:
 
 ```py
 from functools import singledispatch
@@ -182,7 +182,7 @@ Na versão do GoF, para linguagens sem esse recurso, cada classe tem um método 
 ## Interpreter
 
 **Problema.** O negócio quer combinar regras simples de muitas formas, sem pedir programação a cada vez.
-**Solução.** Cada regra é um pequeno objeto que sabe se avaliar, e as combinações também são regras. É um Composite (capítulo 17) de condições.
+**Solução.** Cada regra é um pequeno objeto que sabe se avaliar, e as combinações também são regras. É um Composite (capítulo 18) de condições.
 
 ```python
 class Regra:
@@ -290,7 +290,7 @@ vender
 no banco: [2]
 ```
 
-**O que custa.** Aplique o teste da queda (capítulo 4): se o programa morrer entre o `COMMIT` e os avisos, a venda existe e ninguém foi avisado. Dentro da transação, avisa-se o que não aconteceu; fora dela, pode-se não avisar o que aconteceu. Nenhuma ordem resolve sozinha. A saída é gravar o aviso *junto* com a venda e entregá-lo depois, assunto do capítulo 33.
+**O que custa.** Aplique o teste da queda (capítulo 4): se o programa morrer entre o `COMMIT` e os avisos, a venda existe e ninguém foi avisado. Dentro da transação, avisa-se o que não aconteceu; fora dela, pode-se não avisar o que aconteceu. Nenhuma ordem resolve sozinha. A saída é gravar o aviso *junto* com a venda e entregá-lo depois, assunto do capítulo 36.
 
 ## Resumo
 
@@ -311,7 +311,7 @@ no banco: [2]
 <summary>Respostas comentadas</summary>
 
 1. Não. Vender sem baixar o estoque viola uma invariante. Precisa ser tudo ou nada: chamada direta, na mesma transação. Evento serve para quem pode atrasar ou falhar sem invalidar a venda.
-2. Um ciclo. O programa não termina, ou dá brindes sem fim, e ninguém vê isso lendo um arquivo só. É a dependência circular do capítulo 13, agora escondida nos eventos. Mantenha à mão uma lista de quem publica e quem ouve cada evento.
+2. Um ciclo. O programa não termina, ou dá brindes sem fim, e ninguém vê isso lendo um arquivo só. É a dependência circular do capítulo 14, agora escondida nos eventos. Mantenha à mão uma lista de quem publica e quem ouve cada evento.
 
 </details>
 
@@ -322,4 +322,4 @@ Percorremos os 23 padrões clássicos. Eles tratam de objetos na memória. Só q
 **Fontes:** complemento, com base em *Design Patterns* (Gamma, Helm, Johnson e Vlissides), capítulo sobre padrões comportamentais. *Specification* foi descrito por Eric Evans e Martin Fowler. A situação-problema é elaboração própria.
 
 ---
-[← 18. Padrões comportamentais: decidir](18-padroes-comportamentais-decidir.md) · [Sumário](SUMARIO.md) · Próximo: [20. Padrões de aplicação →](20-padroes-de-aplicacao.md)
+[← 19. Padrões comportamentais: decidir](19-padroes-comportamentais-decidir.md) · [Sumário](SUMARIO.md) · Próximo: [21. Padrões de aplicação →](21-padroes-de-aplicacao.md)

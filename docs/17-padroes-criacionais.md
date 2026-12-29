@@ -1,6 +1,6 @@
-# 16. Padrões criacionais: como os objetos nascem
+# 17. Padrões criacionais: como os objetos nascem
 
-> **Vem do capítulo 14:** interfaces, injeção de dependência e ponto de montagem. **Do capítulo 15:** a ficha de um padrão e o teste da frase.
+> **Vem do capítulo 15:** interfaces, injeção de dependência e ponto de montagem. **Do capítulo 16:** a ficha de um padrão e o teste da frase.
 > **Ao final você saberá:** concentrar decisões de criação em fábricas, montar objetos por etapas, copiar com segurança e por que o Singleton é o padrão mais usado e mais lamentado.
 
 ## Usar é fácil; escolher é que acopla
@@ -86,7 +86,7 @@ class ExportadorBanco(ExportadorDeRepasses):
         return ArquivoDoBanco(convenio=812)
 ```
 
-**Consequências.** O roteiro não conhece os formatos. O custo é a herança, com o acoplamento que vimos no capítulo 14. Você encontrará esse padrão sobretudo em *frameworks*, que pedem "herde desta classe e diga qual objeto usar". No seu próprio código, receber a criação por parâmetro costuma bastar: `exportar(repasses, criar_arquivo=ArquivoCsv)`.
+**Consequências.** O roteiro não conhece os formatos. O custo é a herança, com o acoplamento que vimos no capítulo 15. Você encontrará esse padrão sobretudo em *frameworks*, que pedem "herde desta classe e diga qual objeto usar". No seu próprio código, receber a criação por parâmetro costuma bastar: `exportar(repasses, criar_arquivo=ArquivoCsv)`.
 
 ## Abstract Factory
 
@@ -252,7 +252,7 @@ def montar():
     return ServicoDePedidos(repositorio)
 ```
 
-E um detalhe que surpreende: "único" quer dizer único **por processo**. Com dois servidores, há dois Singletons. No capítulo 23 isso vai importar.
+E um detalhe que surpreende: "único" quer dizer único **por processo**. Com dois servidores, há dois Singletons. No capítulo 25 isso vai importar.
 
 ## Situação-problema: o Beto viu os pedidos da Carla
 
@@ -349,4 +349,4 @@ Sabemos criar os objetos certos. Agora a operadora de cartão mandou a bibliotec
 **Fontes:** complemento, com base em *Design Patterns* (Gamma, Helm, Johnson e Vlissides), capítulo sobre padrões de criação. Os exemplos e a crítica ao Singleton são elaboração própria, de conhecimento geral da área.
 
 ---
-[← 15. O que são design patterns](15-o-que-sao-design-patterns.md) · [Sumário](SUMARIO.md) · Próximo: [17. Padrões estruturais →](17-padroes-estruturais.md)
+[← 16. O que são design patterns](16-o-que-sao-design-patterns.md) · [Sumário](SUMARIO.md) · Próximo: [18. Padrões estruturais →](18-padroes-estruturais.md)

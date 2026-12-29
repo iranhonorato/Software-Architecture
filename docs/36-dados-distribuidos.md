@@ -1,6 +1,6 @@
-# 33. Dados distribuídos: cada um com o seu
+# 36. Dados distribuídos: cada um com o seu
 
-> **Vem do capítulo 32:** serviços por domínio, idealmente donos dos próprios dados. **Dos capítulos 27 e 31:** consistência eventual e entrega "pelo menos uma vez".
+> **Vem do capítulo 35:** serviços por domínio, idealmente donos dos próprios dados. **Dos capítulos 29 e 34:** consistência eventual e entrega "pelo menos uma vez".
 > **Ao final você saberá:** separar um banco em etapas, definir o dono de cada tabela, ler dados alheios e publicar eventos sem perdê-los.
 
 ## Vale a pena separar o banco?
@@ -12,7 +12,7 @@ Separar dados é mais difícil que separar código. Pese outra vez.
 - **Mudança:** alterar uma coluna quebra quantos serviços? Com banco compartilhado, talvez você nem saiba.
 - **Conexões:** 50 serviços × 2 instâncias × 10 conexões = 1.000 conexões, antes mesmo de escalar.
 - **Falhas:** o banco comum derruba todos.
-- **Tipo:** cada parte pode usar o banco que lhe convém (capítulo 28).
+- **Tipo:** cada parte pode usar o banco que lhe convém (capítulo 30).
 
 **A favor de manter junto:**
 
@@ -76,7 +76,7 @@ banco.salvar(pedido)
 broker.publicar("PedidoCriado", pedido)   # e se cair entre as duas linhas?
 ```
 
-É a **escrita dupla**, que já encontramos no cache (cap. 24) e na busca (cap. 28). Inverter a ordem não ajuda: o evento sairia sem que houvesse pedido.
+É a **escrita dupla**, que já encontramos no cache (cap. 26) e na busca (cap. 30). Inverter a ordem não ajuda: o evento sairia sem que houvesse pedido.
 
 A solução é notar que *uma* transação protege *um* banco, e então colocar as duas coisas no mesmo banco. Grava-se o evento em uma tabela, a **caixa de saída** (*outbox*), na **mesma transação** do pedido. Um processo separado lê a tabela e publica:
 
@@ -139,7 +139,7 @@ Pedidos: [(1, 'beto')]
 Broker:  [(1, '{"tipo": "PedidoCriado", "pedido": 1}'), (1, '{"tipo": "PedidoCriado", "pedido": 1}')]
 ```
 
-O pedido da Carla não existe *e* seu evento também não: coerente. O do Beto existe e o evento saiu **duas vezes**. A caixa de saída garante "pelo menos uma vez", e por isso o consumidor idempotente do capítulo 31 continua obrigatório. Os dois padrões andam em par.
+O pedido da Carla não existe *e* seu evento também não: coerente. O do Beto existe e o evento saiu **duas vezes**. A caixa de saída garante "pelo menos uma vez", e por isso o consumidor idempotente do capítulo 34 continua obrigatório. Os dois padrões andam em par.
 
 Uma variação é ler o próprio log de transações do banco (capítulo 12) em vez de uma tabela. Chama-se **captura de mudanças** (CDC).
 
@@ -168,7 +168,7 @@ WHERE id = :id AND versao < :versao;   -- evento velho altera 0 linhas
 
 1. **Aproveitar os eventos.** Se o broker guarda histórico por alguns dias, os eventos de 14h a 15h ainda estão lá. Pedidos pode reconstruir boa parte ouvindo *os próprios eventos*.
 2. **Perguntar aos vizinhos.** Pagamentos sabe os números dos pedidos pagos; Entregas tem itens e endereço. As cópias, que não são a verdade, servem de *evidência*.
-3. **Saltar os contadores** antes de reabrir, para não reutilizar números que os vizinhos já conhecem (capítulo 25).
+3. **Saltar os contadores** antes de reabrir, para não reutilizar números que os vizinhos já conhecem (capítulo 27).
 4. **Cuidar da caixa de saída.** Ela também voltou no tempo: eventos marcados como enviados às 14h30 podem estar pendentes de novo e serão republicados. Consumidores idempotentes não se importam.
 5. **Reconciliar** e listar o que sobrou para uma pessoa.
 
@@ -176,7 +176,7 @@ Repare que as proteções que fizemos por outros motivos (eventos duráveis, ide
 
 ## E os relatórios, com os dados espalhados?
 
-O armazém do capítulo 29 lia as tabelas do monólito. Agora são vários bancos, com donos diferentes. Se a carga continuar lendo as tabelas internas de cada serviço, ela volta a acoplar todo mundo: renomear uma coluna em Pagamentos quebra o relatório da Ana, e quem renomeou nem sabia que ele existia.
+O armazém do capítulo 31 lia as tabelas do monólito. Agora são vários bancos, com donos diferentes. Se a carga continuar lendo as tabelas internas de cada serviço, ela volta a acoplar todo mundo: renomear uma coluna em Pagamentos quebra o relatório da Ana, e quem renomeou nem sabia que ele existia.
 
 | Caminho | Como | Preço |
 |---|---|---|
@@ -231,4 +231,4 @@ Eventos bastam quando os outros só precisam *saber*. Mas na compra os outros po
 **Fontes:** *The Hard Parts*, caps. 6, 9, 10 e 14 (malha de dados). Consulta federada: *Database Systems: The Complete Book*, cap. 20. Caixa de saída, CDC e CQRS são complemento.
 
 ---
-[← 32. Do monólito aos serviços](32-do-monolito-aos-servicos.md) · [Sumário](SUMARIO.md) · Próximo: [34. Sagas →](34-sagas.md)
+[← 35. Do monólito aos serviços](35-do-monolito-aos-servicos.md) · [Sumário](SUMARIO.md) · Próximo: [37. Sagas →](37-sagas.md)

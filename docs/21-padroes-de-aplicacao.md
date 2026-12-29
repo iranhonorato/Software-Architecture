@@ -1,6 +1,6 @@
-# 20. Padrões de aplicação: entre a regra e o banco
+# 21. Padrões de aplicação: entre a regra e o banco
 
-> **Vem do capítulo 4:** camadas e o primeiro repositório. **Dos capítulos 5 a 8:** tabelas, junções e transações. **Do capítulo 14:** inversão de dependência. **Do capítulo 17:** Adapter.
+> **Vem do capítulo 4:** camadas e o primeiro repositório. **Dos capítulos 5 a 8:** tabelas, junções e transações. **Do capítulo 15:** inversão de dependência. **Do capítulo 18:** Adapter.
 > **Ao final você saberá:** onde pôr as regras, como ligar objetos a tabelas, quem deve abrir e fechar a transação e como desenhar o módulo para que banco e HTTP sejam detalhes.
 
 O GoF cuida de objetos em geral. Os padrões deste capítulo nasceram em sistemas de negócio com banco de dados. A referência é *Patterns of Enterprise Application Architecture* (2002), de Martin Fowler. São maiores que os do GoF e menores que um estilo de arquitetura.
@@ -92,7 +92,7 @@ O oposto é a **entidade**: o pedido 512 continua sendo ele mesmo depois de muda
 
 Bibliotecas que fazem essa ligação são chamadas de **ORM** (*object-relational mapping*). Duas armadilhas acompanham quase todas:
 
-- **Carga preguiçosa** (*lazy loading*). `pedido.itens` só consulta o banco quando alguém acessa. É um Proxy virtual (capítulo 17), e dentro de um laço é o **N+1** do capítulo 5, agora invisível. Peça a junção explicitamente nas listagens.
+- **Carga preguiçosa** (*lazy loading*). `pedido.itens` só consulta o banco quando alguém acessa. É um Proxy virtual (capítulo 18), e dentro de um laço é o **N+1** do capítulo 5, agora invisível. Peça a junção explicitamente nas listagens.
 - **Esquecer o SQL.** O ORM escreve as consultas simples. Relatórios e casos lentos continuam exigindo o que os capítulos 7 e 11 ensinaram.
 
 ## Repository
@@ -116,7 +116,7 @@ O capítulo 4 já usou um. Falta dizer o que o torna bom:
 ## Camada de serviço
 
 **Problema.** A mesma operação é pedida pelo site, pela planilha dos restaurantes e por uma tarefa agendada.
-**Solução.** Uma função por **operação que o sistema oferece** ("criar pedido", "cancelar pedido"). Ela abre a unidade de trabalho, chama o domínio e confirma. É uma Facade (capítulo 17) sobre as regras.
+**Solução.** Uma função por **operação que o sistema oferece** ("criar pedido", "cancelar pedido"). Ela abre a unidade de trabalho, chama o domínio e confirma. É uma Facade (capítulo 18) sobre as regras.
 
 Ela *coordena*; não decide. Se há um `if` sobre desconto ali, ele pertence ao domínio.
 
@@ -148,7 +148,7 @@ Junte tudo e olhe para onde apontam as setas:
  agendador ─┘                                  └──── em memória (testes)
 ```
 
-O domínio fica no centro e define **portas**: interfaces do que ele oferece e do que precisa. Do lado de fora, **adaptadores** ligam cada porta a uma tecnologia. É o Adapter do capítulo 17 usado como princípio de organização. Alistair Cockburn deu o nome em 2005; também se chama **arquitetura hexagonal**, e *Clean Architecture* é uma variação próxima.
+O domínio fica no centro e define **portas**: interfaces do que ele oferece e do que precisa. Do lado de fora, **adaptadores** ligam cada porta a uma tecnologia. É o Adapter do capítulo 18 usado como princípio de organização. Alistair Cockburn deu o nome em 2005; também se chama **arquitetura hexagonal**, e *Clean Architecture* é uma variação próxima.
 
 A diferença para as camadas do capítulo 4 é uma seta só. Lá, o negócio ficava *em cima* da persistência e dependia dela. Aqui, a persistência depende do negócio.
 
@@ -160,7 +160,7 @@ A diferença para as camadas do capítulo 4 é uma seta só. Lá, o negócio fic
 
 **O que acontece.** Cada repositório foi escrito para "funcionar sozinho" e termina com seu próprio `commit()`. São duas transações, e não uma. O teste da queda passou despercebido porque, lendo o serviço, o `commit` não aparece.
 
-**A teoria.** O repositório não tem como saber se é o único participante. Quem conhece os limites da operação é quem a coordena. **A transação pertence à operação, não ao repositório.** Foi por isso que, no capítulo 13, `cupons.consumir` recebia a transação já aberta.
+**A teoria.** O repositório não tem como saber se é o único participante. Quem conhece os limites da operação é quem a coordena. **A transação pertence à operação, não ao repositório.** Foi por isso que, no capítulo 14, `cupons.consumir` recebia a transação já aberta.
 
 **A solução.** Tirar o `commit` dos repositórios e dá-lo à unidade de trabalho:
 
@@ -248,7 +248,7 @@ Na primeira linha sumiu um queijo sem pedido. Na segunda, a falha não deixou ra
 
 **O que custa.** A unidade de trabalho convida a crescer: é fácil deixar dentro do `with` a chamada à operadora e segurar travas por segundos, o erro do capítulo 8. Dentro dela, só banco.
 
-E ela alcança apenas **um** banco. Quando houver mais de um, o capítulo 34 apresenta a alternativa.
+E ela alcança apenas **um** banco. Quando houver mais de um, o capítulo 37 apresenta a alternativa.
 
 ## Resumo
 
@@ -269,7 +269,7 @@ E ela alcança apenas **um** banco. Quando houver mais de um, o capítulo 34 apr
 <summary>Respostas comentadas</summary>
 
 1. Consistência tem valor, mas aqui são cinco peças para repassar cinco campos: o *sinkhole*. Um roteiro de transação com Active Record atende. O módulo continua atrás da sua porta de entrada, e pode ser refeito se um dia ganhar regras.
-2. Não é preciso. Para *mostrar*, uma consulta com junção que devolve DTOs é mais rápida e evita o N+1. O modelo de domínio protege regras quando se *altera*. Separar o caminho da leitura do caminho da escrita é uma ideia que o capítulo 33 leva adiante.
+2. Não é preciso. Para *mostrar*, uma consulta com junção que devolve DTOs é mais rápida e evita o N+1. O modelo de domínio protege regras quando se *altera*. Separar o caminho da leitura do caminho da escrita é uma ideia que o capítulo 36 leva adiante.
 
 </details>
 
@@ -280,4 +280,4 @@ São agora mais de trinta padrões com nome, e uma tentação: usar todos. Na vi
 **Fontes:** complemento, com base em *Patterns of Enterprise Application Architecture* (Martin Fowler, 2002) para os nomes e definições, e na ideia de portas e adaptadores de Alistair Cockburn. Camadas e *sinkhole*: *Fundamentals*, cap. 10. A situação-problema é elaboração própria.
 
 ---
-[← 19. Padrões comportamentais: conversar](19-padroes-comportamentais-conversar.md) · [Sumário](SUMARIO.md) · Próximo: [21. Usando padrões com critério →](21-usando-padroes.md)
+[← 20. Padrões comportamentais: conversar](20-padroes-comportamentais-conversar.md) · [Sumário](SUMARIO.md) · Próximo: [22. Usando padrões com critério →](22-usando-padroes.md)

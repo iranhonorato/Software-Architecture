@@ -1,11 +1,11 @@
-# 26. Particionamento: quando não cabe em uma máquina
+# 28. Particionamento: quando não cabe em uma máquina
 
-> **Vem do capítulo 25:** réplicas multiplicam leituras, mas não escritas nem espaço.
+> **Vem do capítulo 27:** réplicas multiplicam leituras, mas não escritas nem espaço.
 > **Ao final você saberá:** quando particionar, como escolher a chave, o que é hashing consistente e como gerar identificadores sem um contador central.
 
 ## Antes de particionar
 
-Particionar é caro e difícil de desfazer. Esgote antes o que já vimos, nesta ordem: índices e consultas melhores (caps. 10 e 11), cache (cap. 24), máquina maior (cap. 23), réplicas de leitura (cap. 25), arquivar dados antigos em outro lugar.
+Particionar é caro e difícil de desfazer. Esgote antes o que já vimos, nesta ordem: índices e consultas melhores (caps. 10 e 11), cache (cap. 26), máquina maior (cap. 25), réplicas de leitura (cap. 27), arquivar dados antigos em outro lugar.
 
 Só quando as **escritas** ou o **volume** excedem uma máquina razoável é que se justifica dividir.
 
@@ -137,7 +137,7 @@ Um meio-termo muito usado: criar desde o início *muitas* partições lógicas (
 
 > **A cena.** A feira 812 precisa ir do shard S1 para o S4. A cópia leva 20 minutos, e ela recebe pedidos o tempo todo. Se copiarmos e trocarmos, perdemos os pedidos feitos durante a cópia.
 
-**A teoria.** É o problema do principal e da réplica (capítulo 25) em miniatura: uma cópia fotografa um instante, e o mundo continua. A saída também é a mesma: *fotografia mais log*.
+**A teoria.** É o problema do principal e da réplica (capítulo 27) em miniatura: uma cópia fotografa um instante, e o mundo continua. A saída também é a mesma: *fotografia mais log*.
 
 **A solução:**
 
@@ -147,7 +147,7 @@ Um meio-termo muito usado: criar desde o início *muitas* partições lógicas (
 4. mude o endereço no diretório e libere;
 5. mantenha a cópia de S1, sem uso, por alguns dias.
 
-E o servidor que ainda não soube da mudança e grava em S1? O S1 precisa **recusar** escritas da 812 ("não sou mais o dono"), e o servidor consulta de novo o diretório. É a ficha de cerca do capítulo 23: quem confere é o destino.
+E o servidor que ainda não soube da mudança e grava em S1? O S1 precisa **recusar** escritas da 812 ("não sou mais o dono"), e o servidor consulta de novo o diretório. É a ficha de cerca do capítulo 25: quem confere é o destino.
 
 ## Situação-problema: o e-mail único em quatro bancos
 
@@ -180,8 +180,8 @@ A escolha não está errada: assentos do mesmo evento juntos permitem reservar q
 ## O que se perde
 
 - **Junções entre shards.** O `JOIN` só funciona dentro de um. A saída é duplicar um pouco de dado (**desnormalizar**), abrindo mão da regra "cada fato em um lugar só".
-- **Transações entre shards.** Uma compra em duas feiras toca dois bancos. Ou se evita (um pedido por feira, a escolha da Feirinha), ou se usam as técnicas do capítulo 34.
-- **Consultas globais.** "Os 10 mais vendidos do país" pergunta a *todos* os shards e junta as respostas. É tão lento quanto o shard mais lento, a cauda longa do capítulo 22. Somas e contagens se espalham bem: cada shard devolve o seu total e alguém soma os totais. A **média**, não: a média das médias está errada. Peça a cada um a soma *e* a contagem.
+- **Transações entre shards.** Uma compra em duas feiras toca dois bancos. Ou se evita (um pedido por feira, a escolha da Feirinha), ou se usam as técnicas do capítulo 37.
+- **Consultas globais.** "Os 10 mais vendidos do país" pergunta a *todos* os shards e junta as respostas. É tão lento quanto o shard mais lento, a cauda longa do capítulo 24. Somas e contagens se espalham bem: cada shard devolve o seu total e alguém soma os totais. A **média**, não: a média das médias está errada. Peça a cada um a soma *e* a contagem.
 - **Contador central.** Cada shard com sua sequência geraria dois pedidos nº 101.
 
 ## Identificadores sem coordenação
@@ -232,4 +232,4 @@ Agora temos cache, réplicas e shards: o mesmo dado em vários lugares, trocando
 **Fontes:** *System Design Interview*, caps. 1, 5 e 7; *The Hard Parts*, cap. 6. *Database Systems: The Complete Book*, cap. 15 (divisão de tabelas e operações em paralelo). Diretório, partições no mesmo servidor, índices locais e globais, partições lógicas e UUID v7 são complemento.
 
 ---
-[← 25. Resiliência do banco](25-resiliencia-do-banco.md) · [Sumário](SUMARIO.md) · Próximo: [27. Consistência →](27-consistencia.md)
+[← 27. Resiliência do banco](27-resiliencia-do-banco.md) · [Sumário](SUMARIO.md) · Próximo: [29. Consistência →](29-consistencia.md)

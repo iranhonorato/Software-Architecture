@@ -2,7 +2,7 @@
 
 **Da feira à nuvem** acompanha um só sistema, a **Feirinha**, de um servidor até um sistema distribuído. Cada capítulo resolve um problema deixado pelo anterior e termina com o seguinte.
 
-**Primeira leitura? Siga de 1 a 35**, usando o link "Próximo" no fim de cada capítulo. Tem um objetivo específico ou pouco tempo? Veja as [rotas](#rotas-de-leitura).
+**Primeira leitura? Siga de 1 a 41**, usando o link "Próximo" no fim de cada capítulo. Tem um objetivo específico ou pouco tempo? Veja as [rotas](#rotas-de-leitura).
 
 ## A ordem
 
@@ -31,45 +31,51 @@
 | 12 | [Log e recuperação](12-log-e-recuperacao.md) | Como sobreviver à queda de energia? | 8, 10 |
 
 ### Parte III – O código por dentro
-*Ao terminar: você organiza o código em módulos, conhece os principais design patterns e sabe quando não usá-los.*
+*Ao terminar: você organiza um monólito em módulos, conhece os principais design patterns e os estilos de uma unidade só, e sabe quando não usá-los.*
 
 | # | Capítulo | Problema que resolve | Apoia-se em |
 |---|---|---|---|
-| 13 | [O monólito](13-monolito.md) | Como o código cresce sem virar lama? | 4, 5, 8 |
-| 14 | [Princípios de design](14-principios-de-design.md) | Como mudar uma regra sem mexer em dez lugares? | 4, 13 |
-| 15 | [O que são design patterns](15-o-que-sao-design-patterns.md) | Alguém já resolveu isto antes? | 14 |
-| 16 | [Padrões criacionais](16-padroes-criacionais.md) | Quem decide qual objeto criar? | 8, 14, 15 |
-| 17 | [Padrões estruturais](17-padroes-estruturais.md) | Como encaixar peças que não combinam? | 14, 16 |
-| 18 | [Padrões comportamentais I: decidir](18-padroes-comportamentais-decidir.md) | Como escolher o que fazer sem escadas de `if`? | 8, 14, 16, 17 |
-| 19 | [Padrões comportamentais II: conversar](19-padroes-comportamentais-conversar.md) | Como avisar sem conhecer? | 8, 9, 13, 17, 18 |
-| 20 | [Padrões de aplicação](20-padroes-de-aplicacao.md) | Onde mora a regra, e quem dá o `COMMIT`? | 4, 5, 8, 14, 17 |
-| 21 | [Usando padrões com critério](21-usando-padroes.md) | Qual padrão, quando, e quando nenhum? | 14 a 20 |
+| 13 | [O monólito](13-monolito.md) | O que é, e como o código vira lama? | 4, 5, 8 |
+| 14 | [O monólito modular](14-monolito-modular.md) | Por onde fatiar, e quem manda em quê? | 4 a 8, 13 |
+| 15 | [Princípios de design](15-principios-de-design.md) | Como mudar uma regra sem mexer em dez lugares? | 4, 13, 14 |
+| 16 | [O que são design patterns](16-o-que-sao-design-patterns.md) | Alguém já resolveu isto antes? | 15 |
+| 17 | [Padrões criacionais](17-padroes-criacionais.md) | Quem decide qual objeto criar? | 8, 15, 16 |
+| 18 | [Padrões estruturais](18-padroes-estruturais.md) | Como encaixar peças que não combinam? | 15, 17 |
+| 19 | [Padrões comportamentais I: decidir](19-padroes-comportamentais-decidir.md) | Como escolher o que fazer sem escadas de `if`? | 8, 15, 17, 18 |
+| 20 | [Padrões comportamentais II: conversar](20-padroes-comportamentais-conversar.md) | Como avisar sem conhecer? | 8, 9, 14, 18, 19 |
+| 21 | [Padrões de aplicação](21-padroes-de-aplicacao.md) | Onde mora a regra, e quem dá o `COMMIT`? | 4, 5, 8, 15, 18 |
+| 22 | [Usando padrões com critério](22-usando-padroes.md) | Qual padrão, quando, e quando nenhum? | 15 a 21 |
+| 23 | [Estilos de uma unidade só](23-estilos-de-uma-unidade.md) | Camadas, pipeline ou microkernel? | 4, 13, 14, 15, 19, 21 |
 
 ### Parte IV – Crescer sem cair
 *Ao terminar: você dimensiona, replica, particiona e escolhe bancos com critério.*
 
 | # | Capítulo | Problema que resolve | Apoia-se em |
 |---|---|---|---|
-| 22 | [Medindo o sistema](22-medindo-o-sistema.md) | Vai aguentar sábado? | 8, 13 |
-| 23 | [Escalando a aplicação](23-escalando-a-aplicacao.md) | Um servidor não basta | 4, 8, 22 |
-| 24 | [Cache e CDN](24-cache-e-cdn.md) | A mesma pergunta, mil vezes | 8, 23 |
-| 25 | [Resiliência do banco de dados](25-resiliencia-do-banco.md) | E se o banco sumir? | 12, 22, 24 |
-| 26 | [Particionamento](26-particionamento.md) | Não cabe em uma máquina | 10, 11, 25 |
-| 27 | [Consistência](27-consistencia.md) | As cópias discordam | 24, 25, 26 |
-| 28 | [Tipos de banco](28-tipos-de-banco.md) | O relacional é sempre a resposta? | 5, 10, 26, 27 |
-| 29 | [Dados analíticos](29-dados-analiticos.md) | Perguntas que atravessam tudo | 7, 10, 11, 28 |
+| 24 | [Medindo o sistema](24-medindo-o-sistema.md) | Vai aguentar sábado? | 8, 14 |
+| 25 | [Escalando a aplicação](25-escalando-a-aplicacao.md) | Um servidor não basta | 4, 8, 24 |
+| 26 | [Cache e CDN](26-cache-e-cdn.md) | A mesma pergunta, mil vezes | 8, 25 |
+| 27 | [Resiliência do banco de dados](27-resiliencia-do-banco.md) | E se o banco sumir? | 12, 24, 26 |
+| 28 | [Particionamento](28-particionamento.md) | Não cabe em uma máquina | 10, 11, 27 |
+| 29 | [Consistência](29-consistencia.md) | As cópias discordam | 26, 27, 28 |
+| 30 | [Tipos de banco](30-tipos-de-banco.md) | O relacional é sempre a resposta? | 5, 10, 28, 29 |
+| 31 | [Dados analíticos](31-dados-analiticos.md) | Perguntas que atravessam tudo | 7, 10, 11, 30 |
+| 32 | [O monólito no limite](32-monolito-no-limite.md) | Até onde ir sem dividir? | 8, 13, 14, 24 a 27 |
 
 ### Parte V – Dividir para continuar
 *Ao terminar: você decide se, onde e como dividir um sistema, e convive com as consequências.*
 
 | # | Capítulo | Problema que resolve | Apoia-se em |
 |---|---|---|---|
-| 30 | [Falhas de rede](30-falhas-de-rede.md) | A resposta não veio. E agora? | 2, 22 |
-| 31 | [Mensagens e eventos](31-mensagens-e-eventos.md) | Por que o cliente espera o e-mail sair? | 30 |
-| 32 | [Do monólito aos serviços](32-do-monolito-aos-servicos.md) | As equipes se atropelam | 13, 30, 31 |
-| 33 | [Dados distribuídos](33-dados-distribuidos.md) | Cada serviço com seu banco | 27, 29, 31, 32 |
-| 34 | [Sagas](34-sagas.md) | Não há `ROLLBACK` que alcance todos | 9, 12, 30, 31, 33 |
-| 35 | [Decidindo](35-decidindo.md) | Como decidir bem e lembrar o porquê | Todos |
+| 33 | [Falhas de rede](33-falhas-de-rede.md) | A resposta não veio. E agora? | 2, 24, 32 |
+| 34 | [Mensagens e eventos](34-mensagens-e-eventos.md) | Por que o cliente espera o e-mail sair? | 33 |
+| 35 | [Do monólito aos serviços](35-do-monolito-aos-servicos.md) | As equipes se atropelam | 13, 14, 32, 33, 34 |
+| 36 | [Dados distribuídos](36-dados-distribuidos.md) | Cada serviço com seu banco | 29, 31, 34, 35 |
+| 37 | [Sagas](37-sagas.md) | Não há `ROLLBACK` que alcance todos | 9, 12, 33, 34, 36 |
+| 38 | [Arquitetura orientada a eventos](38-arquitetura-orientada-a-eventos.md) | E se os eventos fossem o centro? | 12, 34, 36, 37 |
+| 39 | [Outros estilos distribuídos](39-outros-estilos-distribuidos.md) | Microsserviços, SOA, espaço e funções: o que cada um cobra? | 26 a 29, 33 a 38 |
+| 40 | [Escolhendo um estilo](40-escolhendo-um-estilo.md) | E o nosso, qual é? | 1, 13, 14, 23, 32, 35, 38, 39 |
+| 41 | [Decidindo](41-decidindo.md) | Como decidir bem e lembrar o porquê | Todos |
 
 **Consulta:** [Glossário](glossario.md), com o capítulo em que cada termo é explicado.
 
@@ -79,15 +85,17 @@ As rotas pulam capítulos, mas mantêm a ordem. Se um termo faltar, o glossário
 
 | Se você quer... | Leia |
 |---|---|
-| **O essencial** para construir um sistema sólido | 1 → 2 → 4 → 5 → 6 → 8 → 13 → 23 → 24 → 25 |
-| **Só bancos de dados**, do zero ao avançado | 5 → 6 → 7 → 8 → 9 → 10 → 11 → 12 → 25 → 26 → 27 → 28 → 29 |
-| **Design patterns** e código fácil de mudar | 4 → 13 → 14 → 15 → 16 → 17 → 18 → 19 → 20 → 21 |
-| **Resolver lentidão** | 7 → 10 → 11 → 22 → 24 → 29 |
-| **Não perder dados** | 8 → 12 → 25 → 27 → 33 |
-| **Entender microsserviços** (já conhecendo bancos) | 13 → 22 → 27 → 30 → 31 → 32 → 33 → 34 → 35 |
-| **Preparar-se para entrevistas de projeto** | 22 → 23 → 24 → 25 → 26 → 27 → 28 → 30 → 31 → 35 |
+| **O essencial** para construir um sistema sólido | 1 → 2 → 4 → 5 → 6 → 8 → 13 → 14 → 25 → 26 → 27 |
+| **Só bancos de dados**, do zero ao avançado | 5 → 6 → 7 → 8 → 9 → 10 → 11 → 12 → 27 → 28 → 29 → 30 → 31 |
+| **Design patterns** e código fácil de mudar | 4 → 13 → 14 → 15 → 16 → 17 → 18 → 19 → 20 → 21 → 22 |
+| **Monólito**, do básico ao limite | 4 → 5 → 8 → 13 → 14 → 23 → 24 → 25 → 27 → 32 |
+| **Comparar arquiteturas** | 1 → 4 → 13 → 14 → 23 → 32 → 33 → 34 → 35 → 38 → 39 → 40 → 41 |
+| **Resolver lentidão** | 7 → 10 → 11 → 24 → 26 → 31 |
+| **Não perder dados** | 8 → 12 → 27 → 29 → 36 |
+| **Entender microsserviços** (já conhecendo bancos) | 13 → 14 → 24 → 29 → 33 → 34 → 35 → 36 → 37 → 38 → 39 → 40 → 41 |
+| **Preparar-se para entrevistas de projeto** | 24 → 25 → 26 → 27 → 28 → 29 → 30 → 33 → 34 → 41 |
 
-Na primeira passagem, os capítulos **9, 11 e 12** podem ser lidos só até o primeiro exemplo e retomados depois: explicam *por que* funciona o que o 8 e o 10 ensinam a usar. Os capítulos **16 a 19** são um catálogo: leia os problemas e as tabelas, e volte aos detalhes quando a dor aparecer. O 20 e as situações-problema do 18 e do 19 usam transações (capítulo 8).
+Na primeira passagem, os capítulos **9, 11 e 12** podem ser lidos só até o primeiro exemplo e retomados depois: explicam *por que* funciona o que o 8 e o 10 ensinam a usar. Os capítulos **17 a 20** são um catálogo: leia os problemas e as tabelas, e volte aos detalhes quando a dor aparecer. O 21 e as situações-problema do 19 e do 20 usam transações (capítulo 8).
 
 ## Índice de situações-problema
 
@@ -104,12 +112,12 @@ Para voltar a um caso concreto. Em negrito, as três centrais do livro.
 | A cota estourou, embora todas as linhas lidas estivessem travadas | [9](09-concorrencia-por-dentro.md) |
 | *Deadlocks* que só aparecem na hora do pico | [9](09-concorrencia-por-dentro.md) |
 | A repetição automática mandou três e-mails | [9](09-concorrencia-por-dentro.md) |
-| Cupom de 100 usos usado 108 vezes | [13](13-monolito.md) |
-| O cliente que viu os pedidos de outro | [16](16-padroes-criacionais.md) |
-| O pedido cancelado que foi entregue | [18](18-padroes-comportamentais-decidir.md) |
-| A trava que falha com dois servidores | [23](23-escalando-a-aplicacao.md) |
-| Dois datacenters isolados vendendo o mesmo assento | [27](27-consistencia.md) |
-| Reservar assentos em um banco em memória | [28](28-tipos-de-banco.md) |
+| Cupom de 100 usos usado 108 vezes | [14](14-monolito-modular.md) |
+| O cliente que viu os pedidos de outro | [17](17-padroes-criacionais.md) |
+| O pedido cancelado que foi entregue | [19](19-padroes-comportamentais-decidir.md) |
+| A trava que falha com dois servidores | [25](25-escalando-a-aplicacao.md) |
+| Dois datacenters isolados vendendo o mesmo assento | [29](29-consistencia.md) |
+| Reservar assentos em um banco em memória | [30](30-tipos-de-banco.md) |
 
 ### Quedas e recuperação
 
@@ -119,12 +127,13 @@ Para voltar a um caso concreto. Em negrito, as três centrais do livro.
 | "Confirmado" que sumiu na falta de energia | [12](12-log-e-recuperacao.md) |
 | Uma página gravada pela metade | [12](12-log-e-recuperacao.md) |
 | O disco encheu de log | [12](12-log-e-recuperacao.md) |
-| O e-mail fora do ar que cancelou as vendas | [19](19-padroes-comportamentais-conversar.md) |
-| **O principal cai antes de replicar: o que acontece com os dados?** | [25](25-resiliencia-do-banco.md) |
-| **O backup virou principal e o original voltou: como juntar?** | [25](25-resiliencia-do-banco.md) |
-| A escrita que "falhou" e apareceu | [27](27-consistencia.md) |
-| O banco volta e cai de novo | [30](30-falhas-de-rede.md) |
-| Restaurar só um dos bancos | [33](33-dados-distribuidos.md) |
+| O e-mail fora do ar que cancelou as vendas | [20](20-padroes-comportamentais-conversar.md) |
+| **O principal cai antes de replicar: o que acontece com os dados?** | [27](27-resiliencia-do-banco.md) |
+| **O backup virou principal e o original voltou: como juntar?** | [27](27-resiliencia-do-banco.md) |
+| A escrita que "falhou" e apareceu | [29](29-consistencia.md) |
+| As funções elásticas que derrubaram o banco | [39](39-outros-estilos-distribuidos.md) |
+| O banco volta e cai de novo | [33](33-falhas-de-rede.md) |
+| Restaurar só um dos bancos | [36](36-dados-distribuidos.md) |
 
 ### Lentidão
 
@@ -136,8 +145,8 @@ Para voltar a um caso concreto. Em negrito, as três centrais do livro.
 | Ontem voava, hoje se arrasta | [11](11-plano-de-consulta.md) |
 | Rápida para todas as feiras, menos uma | [11](11-plano-de-consulta.md) |
 | O relatório que derrubou a loja | [11](11-plano-de-consulta.md) |
-| Compra lenta com máquinas folgadas | [22](22-medindo-o-sistema.md) |
-| A busca que pergunta a todos os shards | [26](26-particionamento.md) |
+| Compra lenta com máquinas folgadas | [24](24-medindo-o-sistema.md) |
+| A busca que pergunta a todos os shards | [28](28-particionamento.md) |
 
 ### Dados errados sem nenhum erro na tela
 
@@ -148,11 +157,11 @@ Para voltar a um caso concreto. Em negrito, as três centrais do livro.
 | A lista que voltou vazia por causa de um `NULL` | [7](07-sql-na-pratica.md) |
 | O faturamento que dobrou | [7](07-sql-na-pratica.md) |
 | O pedido que aparece em duas páginas | [7](07-sql-na-pratica.md) |
-| Autorização correta, montada na ordem errada | [17](17-padroes-estruturais.md) |
-| O estoque baixado sem pedido | [20](20-padroes-de-aplicacao.md) |
-| O preço velho que não sai do cache | [24](24-cache-e-cdn.md) |
-| A venda que mudou de região; a carga que rodou duas vezes | [29](29-dados-analiticos.md) |
-| Dois relatórios, dois faturamentos | [29](29-dados-analiticos.md) |
+| Autorização correta, montada na ordem errada | [18](18-padroes-estruturais.md) |
+| O estoque baixado sem pedido | [21](21-padroes-de-aplicacao.md) |
+| O preço velho que não sai do cache | [26](26-cache-e-cdn.md) |
+| A venda que mudou de região; a carga que rodou duas vezes | [31](31-dados-analiticos.md) |
+| Dois relatórios, dois faturamentos | [31](31-dados-analiticos.md) |
 
 ### Mudanças, mensagens e negócio
 
@@ -160,16 +169,22 @@ Para voltar a um caso concreto. Em negrito, as três centrais do livro.
 |---|---|
 | Duas regras "nunca" se contradizem: qual cede? | [1](01-o-que-e-arquitetura.md) |
 | O site que podia apagar tudo | [7](07-sql-na-pratica.md) |
-| O ingresso que era um produto | [14](14-principios-de-design.md) |
-| Treze arquivos para dar 10% de desconto | [15](15-o-que-sao-design-patterns.md) |
-| A função de 400 linhas, com a loja aberta | [21](21-usando-padroes.md) |
-| Atualizar o site no meio das compras | [23](23-escalando-a-aplicacao.md) |
-| Mover dados de lugar com o site no ar; e-mail único em vários bancos | [26](26-particionamento.md) |
-| Pagamento aprovado depois do prazo | [30](30-falhas-de-rede.md) |
-| Eventos adiantados, atrasados ou trocados | [31](31-mensagens-e-eventos.md) |
-| Desfazer uma migração sem perder dados | [32](32-do-monolito-aos-servicos.md) |
-| Cancelamento antes da cobrança; estorno que apaga o trabalho dos outros | [34](34-sagas.md) |
-| Roteiro para situações que não estão no livro | [35](35-decidindo.md) |
+| O ingresso que era um produto | [15](15-principios-de-design.md) |
+| Treze arquivos para dar 10% de desconto | [16](16-o-que-sao-design-patterns.md) |
+| A função de 400 linhas, com a loja aberta | [22](22-usando-padroes.md) |
+| Mexi no cupom e quebrou a entrega | [13](13-monolito.md) |
+| Transformar a lama em módulos, sem parar | [14](14-monolito-modular.md) |
+| Cada feira quer a sua regra | [23](23-estilos-de-uma-unidade.md) |
+| Quarenta mudanças na sexta-feira | [32](32-monolito-no-limite.md) |
+| Atualizar o site no meio das compras | [25](25-escalando-a-aplicacao.md) |
+| Mover dados de lugar com o site no ar; e-mail único em vários bancos | [28](28-particionamento.md) |
+| Pagamento aprovado depois do prazo | [33](33-falhas-de-rede.md) |
+| Eventos adiantados, atrasados ou trocados | [34](34-mensagens-e-eventos.md) |
+| Desfazer uma migração sem perder dados | [35](35-do-monolito-aos-servicos.md) |
+| Cancelamento antes da cobrança; estorno que apaga o trabalho dos outros | [37](37-sagas.md) |
+| Reler o passado mandou 30 mil e-mails | [38](38-arquitetura-orientada-a-eventos.md) |
+| Catorze serviços, cinco pessoas | [40](40-escolhendo-um-estilo.md) |
+| Roteiro para situações que não estão no livro | [41](41-decidindo.md) |
 
 ## Como cada capítulo funciona
 

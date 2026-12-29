@@ -1,7 +1,7 @@
-# 13. O monólito, e como não transformá-lo em lama
+# 13. O monólito, e como ele vira lama
 
 > **Vem do capítulo 4:** camadas. **Dos capítulos 5 a 12:** um banco único, bem modelado e transacional, cujo interior já conhecemos.
-> **Ao final você saberá:** o que é (e o que não é) um monólito, como medir acoplamento e coesão, e como organizar um monólito em módulos.
+> **Ao final você saberá:** o que é (e o que não é) um monólito, o que se ganha e se perde com ele, quais mitos ignorar e como medir acoplamento e coesão antes que a estrutura se perca.
 
 ## O que é um monólito
 
@@ -9,169 +9,216 @@
 
 A palavra ganhou má fama, injustamente. Repare no que ela *não* diz: não diz que o código é bagunçado, antigo ou lento. Diz apenas como é *implantado*.
 
+Ela também não diz quantas *cópias* existem. O mesmo programa pode rodar em dez máquinas e continuar sendo um monólito, porque as dez recebem o mesmo pacote.
+
+### Três sistemas com o mesmo nome
+
+Quando alguém diz "temos um monólito", pode estar falando de coisas muito diferentes:
+
+| Tipo | Implantação | Por dentro | Onde está a dor |
+|---|---|---|---|
+| **Sem estrutura** | Uma unidade | Tudo conhece tudo | Em qualquer mudança |
+| **Em camadas** | Uma unidade | Dividido por tipo técnico (capítulo 4) | Cada assunto atravessa todas as camadas |
+| **Modular** | Uma unidade | Dividido por assunto, com fronteiras | Exige disciplina para manter |
+
+São duas perguntas independentes: *como se implanta?* e *como se organiza por dentro?* A maior parte das críticas ao monólito é, na verdade, crítica à primeira linha da tabela.
+
+## Por dentro: a compra do Beto
+
+Siga um pedido dentro do processo:
+
+```text
+┌───────────────────── um processo ─────────────────────┐
+│ POST /pedidos                                         │
+│   └─> checkout.finalizar()                            │
+│         ├─> pedidos.criar(...)     chamada de função  │
+│         ├─> cupons.usar(...)       chamada de função  │
+│         └─> pagamentos.registrar() chamada de função  │
+└───────────────┬───────────────────────────────────────┘
+                │  BEGIN ... COMMIT   (uma transação para todos)
+             [ banco ]
+```
+
+Cada seta é uma chamada de função, e disso saem quase todas as vantagens.
+
 ### O que ele tem de bom
 
-- **Chamadas internas são quase gratuitas.** Uma função chama outra em nanossegundos e a chamada não se perde no caminho.
-- **Transações funcionam.** Pedido e estoque no mesmo banco, com ACID.
-- **Tudo em um lugar.** Um programa para rodar, um log para ler, um depurador para seguir o caso inteiro.
-- **Barato.** Um servidor resolve por um bom tempo.
+- **Chamadas internas são quase gratuitas.** Levam nanossegundos e não se perdem no caminho.
+- **Transações funcionam.** Pedido, cupom e estoque no mesmo banco, com ACID. Ou tudo vale, ou nada.
+- **Mudar uma fronteira é barato.** Mover uma regra de `pedidos` para `cupons` é editar arquivos. As ferramentas acham todos os usos, e a mudança inteira entra de uma vez.
+- **Um lugar para olhar.** Um programa para rodar no seu computador, um log para ler, um depurador para seguir o caso inteiro.
+- **Barato.** Um servidor resolve por um bom tempo, e uma pessoa consegue operá-lo.
+
+A terceira é a mais esquecida e a mais valiosa no começo, quando ninguém sabe ainda onde ficam as fronteiras certas.
 
 ### O que ele tem de ruim
 
-- **Implantação em bloco.** Mudar três linhas exige publicar tudo.
+- **Implantação em bloco.** Mudar três linhas exige publicar tudo. Uma mudança com defeito segura as outras.
 - **Falha em bloco.** Se a geração de relatórios esgota a memória, a venda cai junto.
 - **Escala em bloco.** Se só a busca está pesada, ainda assim é preciso replicar o programa inteiro.
+- **Tecnologia em bloco.** Uma linguagem e uma versão de cada biblioteca para todos. Atualizar a de um atualiza a de todos.
 
-Para a equipe de uma pessoa da Feirinha, o primeiro grupo vale muito e o segundo quase não incomoda. O segundo cresce com o *tamanho da equipe* e com a *diferença de necessidades* entre as partes.
+Para a equipe de uma pessoa da Feirinha, o primeiro grupo vale muito e o segundo quase não incomoda. O segundo cresce com o *tamanho da equipe* e com a *diferença de necessidades* entre as partes. O capítulo 32 mostra até onde dá para aliviar cada um sem dividir o sistema.
+
+### Mitos
+
+| Diz-se | Na verdade |
+|---|---|
+| "Monólito não escala" | Várias cópias atrás de um distribuidor escalam muito. O limite costuma ser o banco, e ele seria o limite de qualquer forma |
+| "Monólito é legado" | É um modo de implantar. Um sistema criado ontem pode ser um |
+| "Monólito é código acoplado" | O acoplamento vem da falta de fronteiras. Com rede no meio, ele fica pior, não melhor |
+| "Todo mundo começa monólito e *evolui*" | Dividir não é uma promoção. Muitos sistemas de sucesso nunca precisaram |
+
+### Quando é a escolha certa
+
+Uma ou poucas equipes; um domínio que ainda está sendo descoberto; regras que precisam de transação; pouco dinheiro ou pouca gente para operar. É o retrato da Feirinha, e da maioria dos sistemas.
 
 ## A grande bola de lama
 
 O vilão verdadeiro tem outro nome: ***Big Ball of Mud***, descrito por Brian Foote e Joseph Yoder em 1997. É o sistema sem estrutura discernível, em que tudo conhece tudo. O sintoma é uma frase: *"mexi no cupom e quebrou a entrega"*.
 
-Ninguém decide construir uma. Ela surge aos poucos, um atalho por vez. Para evitá-la, precisamos de dois conceitos.
+Ninguém decide construir uma. Ela surge aos poucos:
 
-### Acoplamento
+1. A tela de cupons precisa do total do pedido. Ler a tabela direto leva cinco minutos; pedir uma função a quem cuida de pedidos, um dia. Lê-se a tabela.
+2. Outros três lugares copiam a ideia, que "já funciona ali".
+3. Ninguém mais altera a coluna `total`, porque não se sabe quem a usa. Cria-se `total_2`.
+4. Mudanças pequenas passam a levar semanas, e a pressa produz mais atalhos.
+
+Cada passo foi razoável isoladamente. Para enxergar o problema cedo, precisamos de dois conceitos.
+
+## Acoplamento
 
 Duas partes estão **acopladas** se mudar uma pode exigir mudar a outra. Algum acoplamento é inevitável, já que partes que não se relacionam não formam um sistema. O problema é o acoplamento *desnecessário* ou *escondido*:
 
 ```py
-# Dentro do módulo de cupons:
+# Dentro do código de cupons:
 banco.execute("UPDATE pedidos SET total = total - 500 WHERE id = ?", (pedido_id,))
 ```
 
-O módulo de cupons conhece a tabela de pedidos por dentro. Quem alterar a coluna `total` quebrará os cupons sem ter como saber.
+O código de cupons conhece a tabela de pedidos por dentro. Quem alterar a coluna `total` quebrará os cupons sem ter como saber.
 
-### Coesão
+Nem todo acoplamento pesa igual. Do mais leve ao mais grave:
+
+| O que uma parte sabe da outra | Exemplo | Quem quebra |
+|---|---|---|
+| O nome de uma operação | `pedidos.aplicar_desconto(512, 500)` | Só se a operação mudar |
+| O formato dos dados | Espera um campo `total` em centavos | Se o campo mudar de nome ou de unidade |
+| A ordem dos passos | "Chame `validar` antes de `gravar`" | Se alguém esquecer |
+| O interior | Escreve na tabela da outra | A qualquer mudança, em silêncio |
+
+### Medindo
+
+*Fundamentals* apresenta duas contagens simples sobre "quem usa quem":
+
+- **acoplamento de entrada** (*aferente*): quantos dependem de mim. Alto significa *cuidado ao mudar*;
+- **acoplamento de saída** (*eferente*): de quantos eu dependo. Alto significa *quebro com facilidade*.
+
+A **instabilidade** é a parte de saída no total: `saída ÷ (entrada + saída)`. Perto de 0, muitos contam com você e você não conta com ninguém. Perto de 1, o contrário. Nenhum extremo é ruim em si. O perigo é a parte de que *todos* dependem depender, ela mesma, de muita coisa.
+
+## Coesão
 
 **Coesão** mede o quanto as coisas *dentro* de uma parte pertencem umas às outras. Um módulo `pagamentos` com cobrar, estornar e consultar é coeso. Um `utilidades` com formatar data, enviar e-mail e calcular frete é uma gaveta de bagunça.
 
 Um teste rápido: **tente dar um nome**. Se só sai "gerenciador" ou "outros", a coesão é baixa.
 
-A meta clássica: **alta coesão dentro, baixo acoplamento entre**.
+A meta clássica: **alta coesão dentro, baixo acoplamento entre**. As duas se puxam. Quem separa coisas que pertencem juntas ganha partes pequenas *e* muito acoplamento entre elas.
 
-## Dois jeitos de fatiar
+## Situação-problema: mexi no cupom e quebrou a entrega
 
-As camadas do capítulo 4 agrupam por *tipo técnico*. A alternativa é agrupar por *assunto*, ou **domínio**:
+> **A cena.** Uma mudança de duas linhas em `cupons` derruba o cálculo de rotas de entrega. "Mas um não tem nada a ver com o outro!"
+
+**O que acontece.** Entrega não usa cupons. Usa pedidos, que usa cupons. O caminho existe, só não é visível em nenhum arquivo. Basta desenhar quem usa quem e seguir as setas de trás para a frente:
+
+```python
+USA = {
+    "catalogo": set(),
+    "pagamentos": set(),
+    "clientes": set(),
+    "pedidos": {"catalogo", "pagamentos", "clientes", "cupons"},
+    "cupons": {"pedidos"},  # aplica o desconto no pedido
+    "entregas": {"pedidos", "clientes"},
+}
+
+
+def quem_usa(parte):
+    return {p for p, usados in USA.items() if parte in usados}
+
+
+def alcance(parte):
+    """Tudo o que pode quebrar se 'parte' mudar."""
+    atingidos, a_ver = set(), [parte]
+    while a_ver:
+        for p in quem_usa(a_ver.pop()) - atingidos:
+            atingidos.add(p)
+            a_ver.append(p)
+    return atingidos
+
+
+print(f"{'parte':<11} entrada saída instab. alcance")
+for parte in USA:
+    entrada, saida = len(quem_usa(parte)), len(USA[parte])
+    instabilidade = saida / (entrada + saida)
+    print(f"{parte:<11} {entrada:^7} {saida:^5} {instabilidade:^7.2f} {', '.join(sorted(alcance(parte))) or 'ninguém'}")
+```
+
+Saída:
 
 ```text
-Por camada técnica               Por domínio
-
-feirinha/                        feirinha/
-  apresentacao/                    catalogo/
-    produtos.py                      api.py  regras.py  dados.py
-    pedidos.py                     pedidos/
-    pagamentos.py                    api.py  regras.py  dados.py
-  negocio/                         pagamentos/
-    produtos.py                      api.py  regras.py  dados.py
-    pedidos.py                     entregas/
-    pagamentos.py                    api.py  regras.py  dados.py
-  persistencia/
-    ...
+parte       entrada saída instab. alcance
+catalogo       1      0    0.00   cupons, entregas, pedidos
+pagamentos     1      0    0.00   cupons, entregas, pedidos
+clientes       2      0    0.00   cupons, entregas, pedidos
+pedidos        2      4    0.67   cupons, entregas, pedidos
+cupons         1      1    0.50   cupons, entregas, pedidos
+entregas       0      2    1.00   ninguém
 ```
 
-Chega o pedido "permitir pagamento por Pix". À esquerda, mexe-se em três pastas compartilhadas com todos os assuntos. À direita, em uma. Como as mudanças costumam vir por assunto do negócio, a divisão por domínio tende a mantê-las locais. As camadas não sumiram: foram para *dentro* de cada módulo.
+**A teoria.** O impacto de uma mudança é **transitivo**: segue as setas até o fim. E há algo pior na tabela. `cupons` aparece no próprio alcance, e `pedidos` também: um usa o outro. É um **ciclo**, e dentro de um ciclo não existe "mudar só um". Na prática, os dois são uma parte só com dois nomes.
 
-## Monólito modular
-
-É um monólito (uma unidade de implantação) dividido por domínio, com fronteiras **levadas a sério**. Três regras:
-
-**1. Cada módulo tem uma porta de entrada.** Os outros só usam o que está nela.
+**A solução** tem dois tempos. *Agora:* cortar o ciclo. Pedidos não precisa saber que cupons existem; para ele, basta que alguém peça um desconto. Quem conhece os dois passa a ser o fechamento da compra, *acima* deles:
 
 ```py
-# feirinha/pedidos/__init__.py  -> a porta
-def aplicar_desconto(pedido_id: int, valor_centavos: int) -> None: ...
-def buscar_resumo(pedido_id: int) -> ResumoDoPedido: ...
+# checkout: usa os dois, e nenhum dos dois o conhece
+pedido = pedidos.criar(cesta)
+cupons.usar("FEIRA10", pedido.id)     # cupons chama pedidos.aplicar_desconto
 ```
 
-```py
-# O módulo de cupons, agora:
-from feirinha import pedidos
-pedidos.aplicar_desconto(pedido_id, 500)
-```
+Sem a seta de `pedidos` para `cupons`, o alcance de `cupons` cai para um só: `checkout`. A entrega ficou fora dele.
 
-Agora `pedidos` pode reorganizar suas tabelas à vontade. E a regra "desconto não pode passar do total" fica onde deveria: dentro de `pedidos`.
+*Para sempre:* tornar a estrutura visível e vigiada. Esse programa é um rascunho do que o capítulo 41 fará com o código de verdade.
 
-**2. Cada tabela tem um módulo dono.** Só ele lê e escreve nela. O banco é um só, mas com território demarcado.
-
-**3. As dependências não formam ciclo.** Se `pedidos` usa `pagamentos` e `pagamentos` usa `pedidos`, os dois são, na prática, um módulo só.
-
-```text
-        cupons      entregas
-           \          /
-            v        v
-            pedidos ───> pagamentos
-               |
-               v
-            catalogo
-```
-
-Fronteiras que dependem de boa vontade não duram. No capítulo 35 vamos escrever um teste que *reprova* o código que as viola.
-
-## Situação-problema: o cupom que só vale para os 100 primeiros
-
-> **A cena.** `FEIRA10` vale para 100 usos. O módulo de pedidos lê a contagem, vê 99 e aplica o desconto. O módulo de assinaturas faz a mesma coisa em outro ponto do código. Resultado: 108 usos.
-
-**O que acontece.** Há dois problemas sobrepostos. O primeiro é a corrida do capítulo 8. O segundo é de *arquitetura*: a regra "no máximo 100" está escrita em dois lugares, e corrigir um deles não corrige o outro.
-
-**A teoria.** Uma regra que precisa ser sempre verdadeira é uma **invariante**. Toda invariante precisa de **um dono**: um único módulo por onde passam todas as mudanças que podem violá-la. Sem isso, a proteção vale tanto quanto o pedaço de código mais descuidado.
-
-**A solução.** O módulo `cupons` é dono da tabela e expõe uma operação completa, não uma consulta seguida de uma gravação:
-
-```py
-# cupons/__init__.py
-def consumir(transacao, codigo: str) -> bool:
-    """Gasta um uso. Devolve False se o cupom se esgotou."""
-    r = transacao.execute(
-        "UPDATE cupons SET usos = usos + 1 WHERE codigo = ? AND usos < limite", (codigo,)
-    )
-    return r.rowcount == 1
-```
-
-Quem chama passa a **transação já aberta**. Assim, se a criação do pedido falhar, o uso do cupom é desfeito junto. Essa é uma vantagem concreta do monólito, e no capítulo 34 veremos quanto custa ficar sem ela.
-
-**O que custa.** Durante uma campanha, todos os pedidos passam a disputar a *mesma linha* do cupom, e cada um a segura até o `COMMIT`. Consuma o cupom por último na transação, para segurar a trava pelo menor tempo. O capítulo 22 mostra como calcular esse limite.
-
-## Por que se dar ao trabalho?
-
-Primeiro, porque torna o sistema mais fácil de entender hoje. Segundo, porque preserva a opção de amanhã: se um dia `pagamentos` precisar virar um programa separado, a costura já existe. *Fundamentals* recomenda justamente isso: ter no banco a mesma separação dos componentes facilita migrar depois, se for preciso.
-
-O inverso também vale. **Dividir uma bola de lama em vários serviços produz uma bola de lama distribuída**, com todos os problemas de antes mais os da rede.
-
-```text
-Decisão:  monólito modular, dividido por domínio, com um banco relacional.
-Porquê:   equipe pequena; regras mudam por assunto; estoque e pedido
-          precisam de transação.
-Custo:    implantação, falha e escala continuam em bloco; as fronteiras
-          exigem disciplina.
-```
+**O que custa.** Uma parte a mais, que conhece as outras. E o alcance não some: mudar `pedidos` ainda atinge entregas, cupons e checkout. Ele fica menor e *previsível*.
 
 ## Resumo
 
 - Monólito é modo de implantar, não sinônimo de código ruim.
-- O vilão é a falta de estrutura, a bola de lama.
-- Alta coesão dentro, baixo acoplamento entre.
-- Dividir por domínio mantém a maioria das mudanças em um lugar.
-- Monólito modular: porta de entrada, dono por tabela, sem ciclos.
-- Toda regra que não pode ser violada precisa de um único módulo dono.
+- "Como se implanta" e "como se organiza por dentro" são perguntas separadas.
+- Ganhos: chamadas baratas, transações, fronteiras fáceis de mover, operação simples.
+- Custos: implantação, falha, escala e tecnologia em bloco. Crescem com a equipe.
+- O vilão é a falta de estrutura, e ela chega um atalho razoável por vez.
+- Alta coesão dentro, baixo acoplamento entre. O pior acoplamento é conhecer o interior do outro.
+- O impacto de uma mudança segue as setas; ciclos fundem as partes.
 
 ## Para praticar
 
-1. `entregas` precisa do endereço do cliente e faz `SELECT endereco FROM clientes`. O que fazer?
-2. A empresa tem um monólito confuso e quer "resolver migrando para microsserviços". Que risco você apontaria?
+1. Um sistema tem 15 programas, implantados sempre juntos, todos lendo e escrevendo nas mesmas tabelas. É um monólito?
+2. Na tabela da situação-problema, `clientes` tem entrada 2 e saída 0. O que isso recomenda a quem vai alterá-lo?
+3. A empresa tem um monólito confuso e quer "resolver separando em vários programas". Que risco você apontaria?
 
 <details>
 <summary>Respostas comentadas</summary>
 
-1. Pedir ao módulo dono: `clientes.buscar_endereco(id)`. Ou, melhor, receber o endereço junto com o pedido, já que a entrega deve ir para o endereço informado na compra, mesmo que o cadastro mude depois. É um fato histórico, como o preço no capítulo 5.
-2. As fronteiras confusas continuarão confusas, agora com rede no meio e sem transações. Melhor criar os módulos dentro do monólito primeiro.
+1. Tem os defeitos de um, sem as vantagens: implanta em bloco e acopla pelas tabelas, mas perdeu as chamadas baratas e a simplicidade. O capítulo 35 dá nome a isso.
+2. Cuidado com o que ele *oferece*: acrescentar é seguro; renomear ou remover atinge dois módulos diretamente e mais por tabela. É a regra dos contratos do capítulo 3. Por dentro, pode mudar à vontade.
+3. As fronteiras confusas continuarão confusas, agora com rede no meio e sem transações. Melhor criar as fronteiras dentro do monólito primeiro.
 
 </details>
 
 ## O problema que fica
 
-Os módulos têm fronteiras. Dentro deles, porém, a bagunça continua possível: em `pagamentos`, a mesma escada de `if forma == "pix"` se repete em quatro funções, e a Ana acabou de pedir uma forma nova. As fronteiras dizem *onde* cada regra mora. Como escrever o que está lá dentro para que mudar seja fácil?
+Sabemos medir a lama e cortar um ciclo. Falta o plano da casa: por onde fatiar o código, o que cada parte pode ver da outra e quem manda em cada tabela.
 
-**Fontes:** *Fundamentals*, caps. 3, 8, 9, 10 e 18; *The Hard Parts*, caps. 2 a 5.
+**Fontes:** *Fundamentals*, caps. 3 (acoplamento, coesão, instabilidade), 9 (bola de lama; monolítico e distribuído) e 10. A discussão dos mitos e o cálculo de alcance são complemento.
 
 ---
-[← 12. Log e recuperação](12-log-e-recuperacao.md) · [Sumário](SUMARIO.md) · Próximo: [14. Princípios de design →](14-principios-de-design.md)
+[← 12. Log e recuperação](12-log-e-recuperacao.md) · [Sumário](SUMARIO.md) · Próximo: [14. O monólito modular →](14-monolito-modular.md)

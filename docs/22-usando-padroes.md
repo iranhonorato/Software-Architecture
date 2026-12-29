@@ -1,6 +1,6 @@
-# 21. Usando padrões com critério
+# 22. Usando padrões com critério
 
-> **Vem dos capítulos 14 a 20:** princípios e o catálogo. **Do capítulo 1:** todo ganho tem custo, e o porquê importa mais que o como.
+> **Vem dos capítulos 15 a 21:** princípios e o catálogo. **Do capítulo 1:** todo ganho tem custo, e o porquê importa mais que o como.
 > **Ao final você saberá:** partir do sintoma para o padrão, distinguir os parecidos, refatorar código em uso com segurança e reconhecer os antipadrões.
 
 ## Do sintoma ao padrão
@@ -9,17 +9,17 @@ Ninguém acorda precisando de um Strategy. Acorda com uma dor. Leia esta tabela 
 
 | Sintoma | Experimente antes | Se não bastar | Cap. |
 |---|---|---|---|
-| A mesma escada de `if` sobre o tipo em vários lugares | Um dicionário de funções | Strategy, com fábrica | 16, 18 |
-| `if cupom is not None` por toda parte | Um valor padrão | Objeto Nulo | 15 |
-| `if estado == ...` em cada operação | Uma tabela de passagens | State | 18 |
-| Nomes e códigos de um fornecedor espalhados | Uma função de tradução | Adapter | 17 |
-| Para fazer algo simples, chamam-se seis peças em ordem | Uma função | Facade | 17 |
-| Uma subclasse para cada combinação | Um parâmetro | Decorator ou Bridge | 17 |
-| Registro e permissão repetidos em toda função | Uma função auxiliar | Decorator, Proxy ou corrente | 17, 18 |
-| Um módulo chama cinco só para avisar | Uma lista de funções | Observer | 19 |
-| Ninguém sabe quem fez o quê, nem como desfazer | Uma tabela de registro | Command | 18 |
-| Teste de regra que precisa de banco | Receber por parâmetro | Repository | 14, 20 |
-| Metade da operação gravada | Mover o `COMMIT` para quem coordena | Unidade de trabalho | 20 |
+| A mesma escada de `if` sobre o tipo em vários lugares | Um dicionário de funções | Strategy, com fábrica | 17, 19 |
+| `if cupom is not None` por toda parte | Um valor padrão | Objeto Nulo | 16 |
+| `if estado == ...` em cada operação | Uma tabela de passagens | State | 19 |
+| Nomes e códigos de um fornecedor espalhados | Uma função de tradução | Adapter | 18 |
+| Para fazer algo simples, chamam-se seis peças em ordem | Uma função | Facade | 18 |
+| Uma subclasse para cada combinação | Um parâmetro | Decorator ou Bridge | 18 |
+| Registro e permissão repetidos em toda função | Uma função auxiliar | Decorator, Proxy ou corrente | 18, 19 |
+| Um módulo chama cinco só para avisar | Uma lista de funções | Observer | 20 |
+| Ninguém sabe quem fez o quê, nem como desfazer | Uma tabela de registro | Command | 19 |
+| Teste de regra que precisa de banco | Receber por parâmetro | Repository | 15, 21 |
+| Metade da operação gravada | Mover o `COMMIT` para quem coordena | Unidade de trabalho | 21 |
 
 A coluna do meio é a mais importante. **Muitas vezes ela basta.**
 
@@ -47,15 +47,15 @@ Um pedido pago na Feirinha, com os nomes que aprendemos:
 ```text
 POST /pedidos
    │
-   ├─ corrente de conferências            Chain of Responsibility (18)
-   ├─ criar_pedido()                      Camada de serviço (20), uma Facade (17)
-   │    └─ unidade de trabalho            Unidade de trabalho (20)
-   │         ├─ repositórios              Repository (20)
-   │         ├─ frete escolhido           Strategy (18)
-   │         └─ passagem para PAGO        State (18)
-   └─ após o COMMIT: avisos               Observer (19)
+   ├─ corrente de conferências            Chain of Responsibility (19)
+   ├─ criar_pedido()                      Camada de serviço (21), uma Facade (18)
+   │    └─ unidade de trabalho            Unidade de trabalho (21)
+   │         ├─ repositórios              Repository (21)
+   │         ├─ frete escolhido           Strategy (19)
+   │         └─ passagem para PAGO        State (19)
+   └─ após o COMMIT: avisos               Observer (20)
 
-Cobrança do cartão:  fábrica (16) ──> Decorator (17) ──> Adapter (17) ──> operadora
+Cobrança do cartão:  fábrica (17) ──> Decorator (18) ──> Adapter (18) ──> operadora
 ```
 
 Dá a impressão de que foi tudo planejado. Não foi: cada peça entrou quando uma dor apareceu. Num dia qualquer, metade delas ainda era uma função simples, e estava certo assim.
@@ -138,7 +138,7 @@ O roteiro completo:
 
 Kent Beck resume: *primeiro torne a mudança fácil, depois faça a mudança fácil*.
 
-**O que custa.** Mais publicações pequenas e, por um tempo, duas versões convivendo. A alternativa, reescrever tudo de uma vez, custa mais e avisa tarde. O capítulo 32 usará a mesma tática para um sistema inteiro.
+**O que custa.** Mais publicações pequenas e, por um tempo, duas versões convivendo. A alternativa, reescrever tudo de uma vez, custa mais e avisa tarde. O capítulo 35 usará a mesma tática para um sistema inteiro.
 
 ## Antipadrões: soluções que parecem boas
 
@@ -146,13 +146,13 @@ Um **antipadrão** também é uma resposta que se repete e tem nome. A diferenç
 
 | Antipadrão | Como se reconhece | Saída |
 |---|---|---|
-| **Objeto deus** | Uma classe que todos usam e que todos alteram | Separar por assunto (capítulo 13) |
+| **Objeto deus** | Uma classe que todos usam e que todos alteram | Separar por assunto (capítulo 14) |
 | **Martelo de ouro** | "Aqui a gente resolve tudo com eventos" | Voltar ao problema; listar três opções |
 | **Código espaguete** | Impossível seguir o fluxo sem rabiscar | Extrair funções com nome |
 | **Código lasanha** | Oito camadas, e sete só repassam | Remover camadas |
 | **Lava seca** | "Ninguém sabe o que faz, então não mexa" | Testes de caracterização, depois apagar |
 | **Generalidade especulativa** | Interface com uma implementação, "para o futuro" | Usar a classe direto |
-| **Singleton como variável global** | Testes que dependem da ordem | Passar por parâmetro (capítulo 16) |
+| **Singleton como variável global** | Testes que dependem da ordem | Passar por parâmetro (capítulo 17) |
 
 Repare que o espaguete é *falta* de estrutura, e a lasanha, *excesso*. Fugir de um leva muita gente direto ao outro.
 
@@ -162,17 +162,17 @@ Padrão também se desfaz, e isso é boa refatoração. Sinais: a Strategy tem u
 
 ## Os mesmos desenhos, em escala maior
 
-Os próximos capítulos espalham o sistema por várias máquinas. Você vai reconhecer velhos conhecidos, com uma diferença importante: haverá uma rede no meio.
+Da Parte IV em diante, o sistema se espalha por várias máquinas. Você vai reconhecer velhos conhecidos, com uma diferença importante: haverá uma rede no meio.
 
 | Aqui, no código | Lá, na arquitetura | Cap. |
 |---|---|---|
-| Proxy | Balanceador de carga, cache, CDN | 23, 24 |
-| Decorator e Proxy | Prazo, repetição e disjuntor em volta de uma chamada | 30 |
-| Command | Mensagem em fila | 31 |
-| Observer | Eventos e tópicos | 31 |
-| Facade | Porteiro (*API gateway*), backend para o frontend | 32 |
-| Adapter | Traduzir o contrato de outro serviço | 32 |
-| State e Mediator | Saga conduzida por um orquestrador | 34 |
+| Proxy | Balanceador de carga, cache, CDN | 25, 26 |
+| Decorator e Proxy | Prazo, repetição e disjuntor em volta de uma chamada | 33 |
+| Command | Mensagem em fila | 34 |
+| Observer | Eventos e tópicos | 34 |
+| Facade | Porteiro (*API gateway*), backend para o frontend | 35 |
+| Adapter | Traduzir o contrato de outro serviço | 35 |
+| State e Mediator | Saga conduzida por um orquestrador | 37 |
 
 Não é coincidência. As perguntas são as mesmas ("quem conhece quem?", "o que varia?"), só o custo de errar cresce.
 
@@ -211,9 +211,9 @@ Custo:    refatorar mais vezes; módulos com estilos diferentes.
 
 ## O problema que fica
 
-A Feirinha está organizada por fora e por dentro, e apareceu no jornal. A Ana pergunta: "vai aguentar sábado?" Responder "acho que sim" não é engenharia. Antes de aumentar qualquer coisa, precisamos medir.
+Padrões organizam algumas classes. Mas os restaurantes mandam planilhas que passam por dez etapas, e cada uma das 40 feiras quer regras próprias de fechamento. São problemas com *forma* própria, maiores que uma classe e menores que o sistema. Módulos em camadas são o único jeito de organizar um monólito?
 
 **Fontes:** complemento. Refatoração: Martin Fowler, *Refactoring*. Testes de caracterização: Michael Feathers, *Working Effectively with Legacy Code*. Padrões como destino da refatoração: Joshua Kerievsky, *Refactoring to Patterns*. Os nomes dos antipadrões são de uso corrente na área. Trade-offs: *Fundamentals*, cap. 1.
 
 ---
-[← 20. Padrões de aplicação](20-padroes-de-aplicacao.md) · [Sumário](SUMARIO.md) · Próximo: [22. Medindo o sistema →](22-medindo-o-sistema.md)
+[← 21. Padrões de aplicação](21-padroes-de-aplicacao.md) · [Sumário](SUMARIO.md) · Próximo: [23. Estilos de uma unidade só →](23-estilos-de-uma-unidade.md)

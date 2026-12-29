@@ -1,6 +1,6 @@
-# 18. Padrões comportamentais I: decidir o que fazer
+# 19. Padrões comportamentais I: decidir o que fazer
 
-> **Vem do capítulo 14:** polimorfismo e "o que muda, e o que fica igual?". **Do capítulo 16:** fábricas. **Do capítulo 8:** condição dentro do `UPDATE`.
+> **Vem do capítulo 15:** polimorfismo e "o que muda, e o que fica igual?". **Do capítulo 17:** fábricas. **Do capítulo 8:** condição dentro do `UPDATE`.
 > **Ao final você saberá:** trocar algoritmos, fixar um roteiro com passos variáveis, enfileirar conferências, guardar uma ação para depois e impedir passagens de situação absurdas.
 
 Os onze padrões comportamentais tratam de *quem faz o quê*. São muitos para um capítulo. Este reúne os cinco que organizam **decisões**; o próximo, os seis que organizam **conversas e percursos**.
@@ -10,7 +10,7 @@ Os onze padrões comportamentais tratam de *quem faz o quê*. São muitos para u
 **Problema.** Há vários jeitos de fazer a mesma coisa, e a escolha muda conforme o caso.
 **Solução.** Cada jeito é uma peça trocável, com a mesma interface. Quem usa recebe a peça pronta.
 
-É o que fizemos com as formas de pagamento no capítulo 14, agora com nome. Quando há uma operação só, uma função basta:
+É o que fizemos com as formas de pagamento no capítulo 15, agora com nome. Quando há uma operação só, uma função basta:
 
 ```python
 def retirada(gramas):
@@ -54,7 +54,7 @@ Saída:
 
 A tela "escolha a entrega" sai quase de graça: basta percorrer as estratégias. Com a escada de `if`, seria outra escada.
 
-**Consequências.** Cada fórmula se testa sozinha. O custo: *alguém* ainda escolhe, em geral uma fábrica (capítulo 16), e todas precisam caber nos mesmos parâmetros. Se uma fórmula precisa do CEP e outra do peso, passe um objeto `Remessa` com os dois.
+**Consequências.** Cada fórmula se testa sozinha. O custo: *alguém* ainda escolhe, em geral uma fábrica (capítulo 17), e todas precisam caber nos mesmos parâmetros. Se uma fórmula precisa do CEP e outra do peso, passe um objeto `Remessa` com os dois.
 
 ## Template Method
 
@@ -76,7 +76,7 @@ class ImportadorDePlanilha(Importador):
     def ler(self, arquivo): ...
 ```
 
-É o parente do Factory Method (capítulo 16), em que o passo variável é *criar* algo.
+É o parente do Factory Method (capítulo 17), em que o passo variável é *criar* algo.
 
 **Consequências.** Garante que ninguém esqueça de registrar. O custo é a herança: quem altera a classe-mãe pode quebrar todas as filhas. Se só um ou dois passos variam, passe-os como estratégias.
 
@@ -129,7 +129,7 @@ Saída:
 
 Frameworks web chamam os elos de ***middleware***. Na versão original do GoF, cada elo conhece o próximo e decide se passa adiante; a lista percorrida por um laço é a forma mais simples de obter o mesmo efeito.
 
-**Consequências.** Conferência nova é um item na lista. O custo: a ordem importa, como nos embrulhos do capítulo 17. E, se nenhum elo tratar o pedido, ele passa em silêncio, portanto decida o que acontece no fim da fila.
+**Consequências.** Conferência nova é um item na lista. O custo: a ordem importa, como nos embrulhos do capítulo 18. E, se nenhum elo tratar o pedido, ele passa em silêncio, portanto decida o que acontece no fim da fila.
 
 ## Command
 
@@ -180,7 +180,7 @@ desfazendo as 2:  {'queijo': 4500, 'mel': 3000}
 
 Note que se desfaz **na ordem inversa**. O log do capítulo 12, com valor antigo e novo, é parente próximo desta lista.
 
-**Consequências.** Além de desfazer, dá para registrar quem fez o quê, agendar e pôr em fila, o que será muito útil no capítulo 31. O custo é uma classe por ação. E nem tudo se desfaz: um e-mail enviado não volta. Pior, desfazer restaura o valor *antigo*, e, se outra pessoa mudou o preço no meio, a mudança dela some.
+**Consequências.** Além de desfazer, dá para registrar quem fez o quê, agendar e pôr em fila, o que será muito útil no capítulo 34. O custo é uma classe por ação. E nem tudo se desfaz: um e-mail enviado não volta. Pior, desfazer restaura o valor *antigo*, e, se outra pessoa mudou o preço no meio, a mudança dela some.
 
 ## State
 
@@ -304,9 +304,9 @@ São duas recusas diferentes. A segunda linha é a *corrida*, barrada pelo banco
 
 ## O problema que fica
 
-Quando um pedido é pago, é preciso avisar o produtor, dar pontos, atualizar a busca e mandar um e-mail. O módulo `pedidos` chama os quatro, e portanto *conhece* os quatro. As setas de dependência do capítulo 13 estão voltando a se cruzar. Como avisar sem conhecer?
+Quando um pedido é pago, é preciso avisar o produtor, dar pontos, atualizar a busca e mandar um e-mail. O módulo `pedidos` chama os quatro, e portanto *conhece* os quatro. As setas de dependência do capítulo 14 estão voltando a se cruzar. Como avisar sem conhecer?
 
 **Fontes:** complemento, com base em *Design Patterns* (Gamma, Helm, Johnson e Vlissides), capítulo sobre padrões comportamentais. A situação-problema une o padrão State ao bloqueio otimista do capítulo 8 e é elaboração própria.
 
 ---
-[← 17. Padrões estruturais](17-padroes-estruturais.md) · [Sumário](SUMARIO.md) · Próximo: [19. Padrões comportamentais: conversar →](19-padroes-comportamentais-conversar.md)
+[← 18. Padrões estruturais](18-padroes-estruturais.md) · [Sumário](SUMARIO.md) · Próximo: [20. Padrões comportamentais: conversar →](20-padroes-comportamentais-conversar.md)

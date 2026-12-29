@@ -159,7 +159,7 @@ E há um agravante: o aplicativo de celular instalado há seis meses continua po
 <summary>Respostas comentadas</summary>
 
 1. Não. Esconder o botão não impede ninguém de enviar `DELETE /produtos/7` à mão. O backend precisa verificar a permissão.
-2. Melhora, e vale fazer, mas não resolve: a página pode ser recarregada ou a rede pode reenviar. A garantia precisa estar no backend (capítulo 30).
+2. Melhora, e vale fazer, mas não resolve: a página pode ser recarregada ou a rede pode reenviar. A garantia precisa estar no backend (capítulo 33).
 
 </details>
 
@@ -167,7 +167,7 @@ E há um agravante: o aplicativo de celular instalado há seis meses continua po
 
 Dissemos várias vezes "o backend verifica", "o backend decide". Está na hora de ver como se organiza quem toma as decisões.
 
-**Fontes:** este capítulo é em sua maior parte complemento, pois as obras de base tratam pouco de frontend. Contratos: *The Hard Parts*, cap. 13. Frontends em arquiteturas distribuídas: *Fundamentals*, cap. 17 (retomado no capítulo 24 daqui).
+**Fontes:** este capítulo é em sua maior parte complemento, pois as obras de base tratam pouco de frontend. Contratos: *The Hard Parts*, cap. 13. Frontends em arquiteturas distribuídas: *Fundamentals*, cap. 17 (retomado no capítulo 35 daqui).
 
 ---
 [← 2. A viagem de uma requisição](02-a-viagem-de-uma-requisicao.md) · [Sumário](SUMARIO.md) · Próximo: [4. Backend →](04-backend.md)

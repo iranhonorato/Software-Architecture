@@ -1,6 +1,6 @@
-# 31. Mensagens e eventos: deixar um bilhete
+# 34. Mensagens e eventos: deixar um bilhete
 
-> **Vem do capítulo 30:** esperar por outro sistema é arriscado; idempotência torna repetições seguras.
+> **Vem do capítulo 33:** esperar por outro sistema é arriscado; idempotência torna repetições seguras.
 > **Ao final você saberá:** quando usar comunicação assíncrona, a diferença entre fila e tópico, e como não perder nem duplicar mensagens.
 
 ## Telefone e bilhete
@@ -32,7 +32,7 @@ O cliente agora espera 20 ms mais o tempo de deixar o bilhete.
 
 - **O cliente não sabe o resultado final.** Recebe "estamos processando".
 - **Os erros ficam órfãos.** Não há ninguém na linha para ouvir "endereço inválido".
-- **Consistência eventual** (capítulo 27), sempre.
+- **Consistência eventual** (capítulo 29), sempre.
 - **É mais difícil de seguir.** O caminho não está mais em um só lugar do código. Um **identificador de correlação**, copiado em cada mensagem e em cada log, vira obrigatório.
 
 O conselho de *Fundamentals* é bom: **síncrono por padrão, assíncrono quando necessário**.
@@ -57,7 +57,7 @@ A diferença de intenção importa mais que a tecnologia:
 - **Comando:** "envie o e-mail". Uma ordem, um destinatário conhecido, pode ser recusada.
 - **Evento:** "pedido criado". Um *fato* no passado. Quem publica não sabe quem ouve.
 
-Com eventos, acrescentar um programa de pontos não altera uma linha do módulo de pedidos: basta ouvir `PedidoCriado`. É o Observer do capítulo 19, agora desacoplado também no *tempo*: quem ouve pode estar fora do ar na hora do aviso. O reverso: ninguém enxerga o fluxo inteiro olhando um ponto só. Voltaremos a esse dilema no capítulo 34.
+Com eventos, acrescentar um programa de pontos não altera uma linha do módulo de pedidos: basta ouvir `PedidoCriado`. É o Observer do capítulo 20, agora desacoplado também no *tempo*: quem ouve pode estar fora do ar na hora do aviso. O reverso: ninguém enxerga o fluxo inteiro olhando um ponto só. Voltaremos a esse dilema no capítulo 37.
 
 ## Onde as mensagens se perdem
 
@@ -143,7 +143,7 @@ Após algumas tentativas, mova-a para uma **fila de mensagens mortas** (*dead le
 
 ## Ordem
 
-Com vários consumidores, "pedido criado" e "pedido cancelado" podem ser processados fora de ordem. Ordem global obriga a ter um consumidor só. Quase sempre basta ordem **por chave**: todas as mensagens do *mesmo pedido* seguem o mesmo caminho, e pedidos diferentes andam em paralelo. É a ideia de partição do capítulo 26, aplicada a mensagens.
+Com vários consumidores, "pedido criado" e "pedido cancelado" podem ser processados fora de ordem. Ordem global obriga a ter um consumidor só. Quase sempre basta ordem **por chave**: todas as mensagens do *mesmo pedido* seguem o mesmo caminho, e pedidos diferentes andam em paralelo. É a ideia de partição do capítulo 28, aplicada a mensagens.
 
 Consertar e reenviar também quebra a ordem. Se ela importa, segure as mensagens seguintes daquela chave.
 
@@ -168,9 +168,9 @@ O melhor uso da fila costuma ser *antes* do sistema: uma **sala de espera virtua
 
 > **A cena.** O consumidor recebe "pedido 512 criado", busca o pedido 512 e recebe "não existe". Um segundo depois, existe.
 
-**O que acontece.** Há duas causas possíveis. Ou o evento foi publicado *antes* do `COMMIT`, e o consumidor foi mais rápido; ou o consumidor leu de uma **réplica atrasada** (capítulo 25).
+**O que acontece.** Há duas causas possíveis. Ou o evento foi publicado *antes* do `COMMIT`, e o consumidor foi mais rápido; ou o consumidor leu de uma **réplica atrasada** (capítulo 27).
 
-**A solução.** Publicar somente depois do `COMMIT` (o capítulo 33 mostra como fazê-lo sem perder eventos) e levar no evento os dados de que o consumidor precisa, para que ele não tenha de perguntar. Se precisar mesmo ler, "não encontrei" deve ser tratado como *talvez ainda não*: repita com recuo antes de desistir.
+**A solução.** Publicar somente depois do `COMMIT` (o capítulo 36 mostra como fazê-lo sem perder eventos) e levar no evento os dados de que o consumidor precisa, para que ele não tenha de perguntar. Se precisar mesmo ler, "não encontrei" deve ser tratado como *talvez ainda não*: repita com recuo antes de desistir.
 
 ## Situação-problema: o cancelamento chegou antes da criação
 
@@ -209,9 +209,9 @@ A métrica principal é a **idade da mensagem mais antiga**, mais reveladora que
 
 ## O problema que fica
 
-Com filas, o e-mail já roda em outro processo, separado do monólito. Funcionou tão bem que a equipe, agora com 40 pessoas disputando a mesma implantação, pergunta: *por que não separar o resto?*
+Com um broker, o e-mail já é outro *programa*, com código e implantação próprios, e não mais um papel do monólito. Funcionou tão bem que a equipe, agora com 40 pessoas disputando a mesma implantação, pergunta: *por que não separar o resto?*
 
 **Fontes:** *Fundamentals*, caps. 14 e 18; *System Design Interview*, caps. 1 e 10. Ordem por chave e mensagem venenosa são complemento.
 
 ---
-[← 30. Falhas de rede](30-falhas-de-rede.md) · [Sumário](SUMARIO.md) · Próximo: [32. Do monólito aos serviços →](32-do-monolito-aos-servicos.md)
+[← 33. Falhas de rede](33-falhas-de-rede.md) · [Sumário](SUMARIO.md) · Próximo: [35. Do monólito aos serviços →](35-do-monolito-aos-servicos.md)

@@ -1,11 +1,11 @@
-# 35. Decidindo: juntando tudo
+# 41. Decidindo: juntando tudo
 
 > **Vem de todos os anteriores**, e fecha a ideia do capítulo 1: tudo é trade-off, e o porquê importa mais que o como.
 > **Ao final você saberá:** conduzir uma análise de trade-offs, enfrentar uma situação-problema inédita, registrar decisões, protegê-las com testes automáticos e rever a jornada inteira.
 
 ## Um método em cinco passos
 
-**1. Qual é o problema, em números?** "Está lento" não serve. "O p95 da busca é 3 s; queremos 500 ms" serve (capítulo 22).
+**1. Qual é o problema, em números?** "Está lento" não serve. "O p95 da busca é 3 s; queremos 500 ms" serve (capítulo 24).
 
 **2. Quais características importam aqui?** Duas ou três, em ordem.
 
@@ -48,13 +48,13 @@ As mesmas poucas ideias aparecem com roupas diferentes:
 
 | Ideia | Onde apareceu |
 |---|---|
-| Condição junto da gravação | Estoque e assento (8), cupom (13), versão de evento (33), passo da saga (34) |
-| Restrição única como rede | E-mail (5), assento (8), chave de idempotência (30) |
-| Posse com prazo | Reserva (8), trava distribuída (23), sala de espera (31) |
-| O destino recusa o atrasado | Ficha de cerca (23), principal antigo (25), antigo shard (26), lápide (34) |
-| Um único dono por vez | Invariante (13), *failback* (25), assento por região (27), migração (32) |
-| Fotografia mais log | PITR e réplica (25), mudança de shard (26), extração de serviço (32) |
-| Juntar movimentos, não valores | Estoque divergente (25), conflitos (27) |
+| Condição junto da gravação | Estoque e assento (8), cupom (14), versão de evento (36), passo da saga (37) |
+| Restrição única como rede | E-mail (5), assento (8), chave de idempotência (33) |
+| Posse com prazo | Reserva (8), trava distribuída (25), sala de espera (34) |
+| O destino recusa o atrasado | Ficha de cerca (25), principal antigo (27), antigo shard (28), lápide (37) |
+| Um único dono por vez | Invariante (14), *failback* (27), assento por região (29), migração (35) |
+| Fotografia mais log | PITR e réplica (27), mudança de shard (28), extração de serviço (35) |
+| Juntar movimentos, não valores | Estoque divergente (27), conflitos (29) |
 
 ### Testando o roteiro: a promoção relâmpago
 
@@ -97,7 +97,7 @@ Se a decisão mudar, **não edite o registro antigo**: marque-o como "substituí
 
 ## Proteger: funções de aptidão
 
-No capítulo 13 prometemos um teste que reprova quem viola fronteiras. Uma **função de aptidão** (*fitness function*) é qualquer verificação automática e objetiva de uma característica de arquitetura. Esta lê o código e confere quem importa quem:
+No capítulo 14 prometemos um teste que reprova quem viola fronteiras. Uma **função de aptidão** (*fitness function*) é qualquer verificação automática e objetiva de uma característica de arquitetura. Esta lê o código e confere quem importa quem:
 
 ```python
 import ast
@@ -147,14 +147,14 @@ REPROVADO cupons/dados.py: entrou em 'feirinha.pedidos.dados' sem passar pela po
 
 Rodando a cada alteração, a fronteira deixa de depender de boa vontade. (O exemplo é simplificado: só examina `from ... import`. Existem ferramentas prontas para várias linguagens.) Outras funções de aptidão da Feirinha:
 
-- o p95 da vitrine fica abaixo de 500 ms no teste de carga (cap. 22);
-- o backup é restaurado todo mês em menos de 15 minutos (cap. 25);
-- toda chamada externa tem prazo configurado (cap. 30);
-- desligar uma réplica em ambiente de teste não interrompe as vendas (cap. 25);
+- o p95 da vitrine fica abaixo de 500 ms no teste de carga (cap. 24);
+- o backup é restaurado todo mês em menos de 15 minutos (cap. 27);
+- toda chamada externa tem prazo configurado (cap. 33);
+- desligar uma réplica em ambiente de teste não interrompe as vendas (cap. 27);
 - 500 compradores simultâneos do mesmo assento resultam em exatamente uma venda (cap. 8);
 - as consultas da vitrine usam índice, conferido pelo plano com volume realista (cap. 11);
 - nenhuma transação passa de 10 minutos aberta (cap. 10);
-- a volta ao banco original é ensaiada duas vezes por ano (cap. 25).
+- a volta ao banco original é ensaiada duas vezes por ano (cap. 27).
 
 ## A jornada
 
@@ -166,22 +166,25 @@ Rodando a cada alteração, a fronteira deixa de depender de boa vontade. (O exe
 | 9 | Conflitos e *deadlocks* na multidão | Ordem única, isolamento certo, repetição | Transações canceladas |
 | 10–11 | Consultas lentas | Índices, planos conferidos | Escrita mais cara |
 | 12 | Falta de energia | Log, *checkpoint*, cópia mais log | Espera pelo disco |
-| 13 | Código virando lama | Monólito modular | Disciplina |
-| 14–21 | Cada regra nova quebra outra | Princípios de design e padrões, com critério | Mais indireção |
-| 23 | Um servidor não basta | Balanceador, sem estado | Mais máquinas |
-| 24 | Banco repete respostas | Cache e CDN | Dado desatualizado |
-| 25 | Banco pode sumir, ou voltar diferente | Réplicas, backup, *failback* | Atraso, custo |
-| 26 | Escritas não cabem | Partição | Sem junções globais |
-| 27 | Cópias discordam | Consistência por operação | Pensar caso a caso |
-| 29 | Relatórios derrubam a loja | Armazém separado, colunar | Dados com atraso |
-| 30 | Rede falha | Prazo, repetição, idempotência, disjuntor | Mais código |
-| 31 | Cliente espera à toa | Mensagens | Incerteza, rastreio |
-| 32 | Equipes se atropelam | Serviços | Rede no meio |
-| 33–34 | Sem transação comum | Caixa de saída, sagas | Estados intermediários |
+| 13–14 | Código virando lama | Monólito modular | Disciplina |
+| 15–22 | Cada regra nova quebra outra | Princípios de design e padrões, com critério | Mais indireção |
+| 23 | Planilhas, e regras por feira | Pipeline e microkernel dentro do monólito | Contratos a manter |
+| 25 | Um servidor não basta | Balanceador, sem estado | Mais máquinas |
+| 26 | Banco repete respostas | Cache e CDN | Dado desatualizado |
+| 27 | Banco pode sumir, ou voltar diferente | Réplicas, backup, *failback* | Atraso, custo |
+| 28 | Escritas não cabem | Partição | Sem junções globais |
+| 29 | Cópias discordam | Consistência por operação | Pensar caso a caso |
+| 31 | Relatórios derrubam a loja | Armazém separado, colunar | Dados com atraso |
+| 32 | Uma parte atrapalha as outras no mesmo programa | Papéis, lista de tarefas, chaves de lançamento | Ainda um pacote só |
+| 33 | Rede falha | Prazo, repetição, idempotência, disjuntor | Mais código |
+| 34 | Cliente espera à toa | Mensagens | Incerteza, rastreio |
+| 35 | Equipes se atropelam | Serviços | Rede no meio |
+| 36–37 | Sem transação comum | Caixa de saída, sagas | Estados intermediários |
+| 38–40 | Que forma dar ao todo? | Estilos combinados, por característica | Mais peças a operar |
 
 Repare no padrão: **cada resposta criou a dor seguinte**. Não porque estivesse errada, e sim porque todo ganho tem custo.
 
-Daí o conselho mais importante deste livro: **avance só até onde a sua dor exige**. A maioria dos sistemas vive muito bem parando no capítulo 25, com um monólito modular, um banco relacional, cache, réplica e backup testado. Os capítulos seguintes são ferramentas para quando os números, e não a moda, pedirem.
+Daí o conselho mais importante deste livro: **avance só até onde a sua dor exige**. A maioria dos sistemas vive muito bem parando no capítulo 27, com um monólito modular, um banco relacional, cache, réplica e backup testado, mais as práticas do capítulo 32. Os demais são ferramentas para quando os números, e não a moda, pedirem.
 
 ## Exercício final
 
@@ -206,7 +209,7 @@ O livro resolveu a disputa por *um* assento. Agora projete a **venda inteira**: 
 6. O antigo permanece isolado. Extraia as 90 vendas. Para cada uma: se o assento continua livre no novo, importe; se foi revendido, é conflito para uma pessoa resolver, com reembolso ou lugar melhor. Enquanto isso, bloqueie no novo os assentos ainda livres dessa lista. Depois refaça o antigo como réplica.
 7. Boa candidata: a **sala de espera virtual**, que libera pessoas em ritmo controlado em vez de dimensionar tudo para 500 mil. O custo é a fila visível e a necessidade de regras justas.
 
-Vale comparar com *Fundamentals* (cap. 15), que considera improvável um banco central suportar dezenas de milhares de compradores simultâneos e sugere a **arquitetura baseada em espaço**: dados em memória, replicados entre as unidades de processamento e gravados no banco depois. São duas respostas à mesma multidão. A sala de espera impede que ela chegue ao banco; a arquitetura baseada em espaço tira o banco do caminho, em troca de mais complexidade e do risco de colisão de dados. Escolher e justificar é o exercício.
+Vale comparar com *Fundamentals* (cap. 15), que considera improvável um banco central suportar dezenas de milhares de compradores simultâneos e sugere a **arquitetura baseada em espaço** (capítulo 39 daqui): dados em memória, replicados entre as unidades de processamento e gravados no banco depois. São duas respostas à mesma multidão. A sala de espera impede que ela chegue ao banco; a arquitetura baseada em espaço tira o banco do caminho, em troca de mais complexidade e do risco de colisão de dados. Escolher e justificar é o exercício.
 
 </details>
 
@@ -220,7 +223,7 @@ Os livros que servem de base a este texto vão muito mais fundo:
 - ***Database Systems: The Complete Book***, de Garcia-Molina, Ullman e Widom: o interior dos bancos, com demonstrações e algoritmos. Denso; leia depois dos capítulos 9 a 12 daqui.
 - ***Banco de Dados***, de Vanderson Silva (e-Tec), e ***SQL: Curso Prático***, de Celso Oliveira: em português, com muitos exercícios. São o melhor complemento para os capítulos 5 a 8.
 
-Para os capítulos 14 a 21, que seguem outras referências:
+Para os capítulos 15 a 22, que seguem outras referências:
 
 - ***Design Patterns***, de Gamma, Helm, Johnson e Vlissides: o catálogo original dos 23. Melhor para consultar que para ler de ponta a ponta.
 - ***Refactoring*** e ***Patterns of Enterprise Application Architecture***, de Martin Fowler: como mudar código em uso, e os padrões entre regra e banco.
@@ -228,4 +231,4 @@ Para os capítulos 14 a 21, que seguem outras referências:
 **Fontes:** *Fundamentals*, caps. 6, 15, 18 e 19; *The Hard Parts*, caps. 1 e 15; *System Design Interview*, cap. 3.
 
 ---
-[← 34. Sagas](34-sagas.md) · [Sumário](SUMARIO.md) · [Glossário](glossario.md)
+[← 40. Escolhendo um estilo](40-escolhendo-um-estilo.md) · [Sumário](SUMARIO.md) · [Glossário](glossario.md)

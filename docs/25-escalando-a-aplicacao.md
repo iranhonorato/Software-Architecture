@@ -1,6 +1,6 @@
-# 23. Escalando a aplicação
+# 25. Escalando a aplicação
 
-> **Vem do capítulo 22:** precisamos de 200 req/s e temos 100; redundância melhora a disponibilidade.
+> **Vem do capítulo 24:** precisamos de 200 req/s e temos 100; redundância melhora a disponibilidade.
 > **Ao final você saberá:** escolher entre crescer para cima ou para os lados, o que faz um balanceador, por que servidores não devem ter memória e o que muda nas disputas quando há mais de um servidor.
 
 ## Primeiro, separar o banco
@@ -169,7 +169,7 @@ A acorda e grava: ficha 1 RECUSADA (já vi a 2)
 Conteúdo final: relatório de B
 ```
 
-A lição geral: **ter obtido a trava não prova que você ainda a tem**. Quem confere precisa ser o destino da gravação. Essa mesma ideia protegerá o banco no capítulo 25, quando um principal "morto" ressuscitar.
+A lição geral: **ter obtido a trava não prova que você ainda a tem**. Quem confere precisa ser o destino da gravação. Essa mesma ideia protegerá o banco no capítulo 27, quando um principal "morto" ressuscitar.
 
 ## Situação-problema: atualizar o site no meio das compras
 
@@ -226,4 +226,4 @@ A resposta do exercício 2 é o que acontece com a Feirinha. Os servidores estã
 **Fontes:** *System Design Interview*, cap. 1. Verificação de saúde, implantação gradual, travas distribuídas e N + 1 são complemento.
 
 ---
-[← 22. Medindo o sistema](22-medindo-o-sistema.md) · [Sumário](SUMARIO.md) · Próximo: [24. Cache e CDN →](24-cache-e-cdn.md)
+[← 24. Medindo o sistema](24-medindo-o-sistema.md) · [Sumário](SUMARIO.md) · Próximo: [26. Cache e CDN →](26-cache-e-cdn.md)

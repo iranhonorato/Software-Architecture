@@ -1,6 +1,6 @@
-# 17. Padrões estruturais: como as peças se encaixam
+# 18. Padrões estruturais: como as peças se encaixam
 
-> **Vem do capítulo 14:** composição e interfaces. **Do capítulo 16:** objetos montados em um ponto só.
+> **Vem do capítulo 15:** composição e interfaces. **Do capítulo 17:** objetos montados em um ponto só.
 > **Ao final você saberá:** encaixar código que não pode mudar, simplificar um conjunto complicado, acrescentar comportamento sem editar classes e tratar item e grupo do mesmo jeito.
 
 Quase todos os estruturais são o mesmo gesto: **um objeto embrulha outro**. O que os distingue é o motivo.
@@ -62,7 +62,7 @@ O adaptador traduz três coisas: *nomes*, *formatos* (centavos para texto) e *er
 **Problema.** Para fazer uma coisa simples, é preciso conhecer muitas peças e a ordem certa de usá-las.
 **Solução.** Uma porta de entrada com as operações que importam.
 
-Você já fez uma. O `__init__.py` do módulo `pedidos`, no capítulo 13, é uma fachada: por fora, `aplicar_desconto`; por dentro, tabelas, regras e validações.
+Você já fez uma. O `__init__.py` do módulo `pedidos`, no capítulo 14, é uma fachada: por fora, `aplicar_desconto`; por dentro, tabelas, regras e validações.
 
 ```py
 class Checkout:
@@ -138,7 +138,7 @@ Quem chama não percebe quantas camadas existem, como quem recebe um presente em
 | **De cópia** | Se precisa chamar | Guarda a última resposta na memória |
 | **Remoto** | Onde está | Parece um objeto local, mas o verdadeiro está em outra máquina |
 
-O último é traiçoeiro. Uma chamada que atravessa a rede e *parece* local convida a esquecer que ela demora e falha. O capítulo 30 inteiro é sobre isso.
+O último é traiçoeiro. Uma chamada que atravessa a rede e *parece* local convida a esquecer que ela demora e falha. O capítulo 33 inteiro é sobre isso.
 
 **Decorator ou Proxy?** O desenho é idêntico. O Decorator **acrescenta** algo e sempre repassa. O Proxy **decide** se repassa.
 
@@ -210,7 +210,7 @@ class FeiraCancelada(Aviso):
 FeiraCancelada(Sms()).enviar(beto, "chuva")
 ```
 
-São 3 + 3 = 6 classes; o quarto canal soma uma. É a composição do capítulo 14 com nome próprio.
+São 3 + 3 = 6 classes; o quarto canal soma uma. É a composição do capítulo 15 com nome próprio.
 
 **Consequências.** Só compensa se as *duas* dimensões variam mesmo. E o que for exclusivo de um canal (assunto do e-mail, limite de letras do SMS) precisa caber na interface comum.
 
@@ -325,7 +325,7 @@ Com a memória por fora, a segunda consulta nem chega à autorização. A respos
 <details>
 <summary>Respostas comentadas</summary>
 
-1. Quem chama espera uma exceção e trata o retorno como sucesso: a venda é concluída sem pagamento. Foi violada a substituição de Liskov (capítulo 14). O contrato inclui os erros, não só os nomes dos métodos.
+1. Quem chama espera uma exceção e trata o retorno como sucesso: a venda é concluída sem pagamento. Foi violada a substituição de Liskov (capítulo 15). O contrato inclui os erros, não só os nomes dos métodos.
 2. Decorator. Por fora da memória, mede o que o cliente sente, com e sem cópia. Por dentro, mede o banco. São duas perguntas diferentes, e dá para usar os dois.
 
 </details>
@@ -337,4 +337,4 @@ As peças se encaixam. Mas o cálculo do frete tem agora cinco fórmulas, o pedi
 **Fontes:** complemento, com base em *Design Patterns* (Gamma, Helm, Johnson e Vlissides), capítulo sobre padrões estruturais. Os exemplos são próprios.
 
 ---
-[← 16. Padrões criacionais](16-padroes-criacionais.md) · [Sumário](SUMARIO.md) · Próximo: [18. Padrões comportamentais: decidir →](18-padroes-comportamentais-decidir.md)
+[← 17. Padrões criacionais](17-padroes-criacionais.md) · [Sumário](SUMARIO.md) · Próximo: [19. Padrões comportamentais: decidir →](19-padroes-comportamentais-decidir.md)

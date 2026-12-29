@@ -1,6 +1,6 @@
-# 30. Sobrevivendo às falhas de rede
+# 33. Sobrevivendo às falhas de rede
 
-> **Vem dos capítulos 23 a 29:** muitas peças conversando por rede. **Do capítulo 2:** idempotência e a resposta que não chega. **Do capítulo 22:** peças em série enfraquecem o sistema.
+> **Vem dos capítulos 25 a 32:** muitas peças conversando por rede. **Do capítulo 2:** idempotência e a resposta que não chega. **Do capítulo 24:** peças em série enfraquecem o sistema.
 > **Ao final você saberá:** as falácias da computação distribuída e as defesas essenciais: prazo, repetição, idempotência, disjuntor e limite de taxa.
 
 ## Oito coisas que não são verdade
@@ -28,7 +28,7 @@ O serviço de pagamento trava e não responde. Sem prazo, nosso servidor espera.
 
 > Toda chamada pela rede precisa de um **prazo** (*timeout*). Sem exceção.
 
-De quanto? Olhe o p99 da chamada (capítulo 22) e dê uma folga. Se o p99 é 800 ms, 2 segundos é razoável; 60, um padrão comum em bibliotecas, não é.
+De quanto? Olhe o p99 da chamada (capítulo 24) e dê uma folga. Se o p99 é 800 ms, 2 segundos é razoável; 60, um padrão comum em bibliotecas, não é.
 
 ## Defesa 2: repetir com juízo
 
@@ -172,7 +172,7 @@ t=35s aprovado
 t=36s aprovado
 ```
 
-Reconheceu o desenho? É um Proxy (capítulo 17), que decide se repassa a chamada, com um State (capítulo 18) por dentro.
+Reconheceu o desenho? É um Proxy (capítulo 18), que decide se repassa a chamada, com um State (capítulo 19) por dentro.
 
 Dois ganhos: não prendemos nossos recursos e damos *sossego* ao serviço que tenta se recuperar. O custo está em t=20: o serviço já havia voltado e ainda recusamos.
 
@@ -225,7 +225,7 @@ t=1s: 200 200 429
 t=5s: 200 200 200 200 429 429
 ```
 
-A capacidade permite *rajadas* curtas, normais em gente navegando; a reposição limita a *média*. Com vários servidores, o contador precisa ficar num armazenamento compartilhado, pelo motivo do capítulo 23.
+A capacidade permite *rajadas* curtas, normais em gente navegando; a reposição limita a *média*. Com vários servidores, o contador precisa ficar num armazenamento compartilhado, pelo motivo do capítulo 25.
 
 ## Situação-problema: o pagamento aprovado depois que a reserva venceu
 
@@ -238,7 +238,7 @@ A capacidade permite *rajadas* curtas, normais em gente navegando; a reposição
 - **Prazos coerentes.** O prazo mostrado ao cliente deve ser *menor* que o da reserva: 10 minutos na tela, 12 no banco. A folga absorve a demora.
 - **Estender ao iniciar o pagamento.** Quando Beto clica em "Pagar", o backend renova a reserva por mais alguns minutos, com `WHERE reservado_por = 'beto'`.
 - **Conferir ao confirmar.** Se mesmo assim o assento mudou de dono, o `UPDATE` altera 0 linhas. Então: devolver o dinheiro e avisar.
-- **Autorizar em vez de cobrar.** Bloquear o valor e só capturar depois de confirmar o assento torna a devolução quase invisível (capítulo 34).
+- **Autorizar em vez de cobrar.** Bloquear o valor e só capturar depois de confirmar o assento torna a devolução quase invisível (capítulo 37).
 
 As duas primeiras tornam o caso *raro*; as duas últimas o tornam *correto*. Reduzir a frequência não dispensa tratar.
 
@@ -295,4 +295,4 @@ Todas essas defesas supõem que alguém está *esperando a resposta*. Mas o clie
 **Fontes:** *Fundamentals*, cap. 9 (falácias); *System Design Interview*, cap. 4 (limitador) e cap. 10. Disjuntor, anteparo, recuo e chave de idempotência são detalhados aqui como complemento.
 
 ---
-[← 29. Dados analíticos](29-dados-analiticos.md) · [Sumário](SUMARIO.md) · Próximo: [31. Mensagens e eventos →](31-mensagens-e-eventos.md)
+[← 32. O monólito no limite](32-monolito-no-limite.md) · [Sumário](SUMARIO.md) · Próximo: [34. Mensagens e eventos →](34-mensagens-e-eventos.md)
